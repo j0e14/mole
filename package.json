@@ -1,0 +1,27 @@
+{
+  "name": "mole-lab",
+  "description": "Mole — AI proposes. Physics and process push back. A deterministic verifier for AI design proposals.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs phase1.test.mjs patch26.test.mjs patch27.test.mjs field.test.mjs ops.test.mjs yard.test.mjs assurance.test.mjs catalog.test.mjs",
+    "build": "node node_modules/vite/bin/vite.js build --base=./",
+    "dev": "node node_modules/vite/bin/vite.js",
+    "check": "node typecheck.cjs",
+    "standalone": "npm run build && node bundle.mjs && node smoke.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.1",
+    "fflate": "0.8.4",
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.19.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "^5.9.0",
+    "@types/three": "0.180.0"
+  },
+  "license": "MIT"
+}

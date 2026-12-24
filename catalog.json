@@ -1,0 +1,1059 @@
+{
+  "library": {
+    "Delivery": {
+      "slot": 0,
+      "ja": "搬入",
+      "equipment": "Truck",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Unloading": {
+      "slot": 1,
+      "ja": "荷下ろし",
+      "equipment": "Hoist",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Stacking": {
+      "slot": 2,
+      "ja": "積み上げ",
+      "equipment": "Crew",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Pile driving": {
+      "slot": 3,
+      "ja": "杭打ち",
+      "equipment": "Hammer",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Crane transfer": {
+      "slot": 4,
+      "ja": "クレーン搬送",
+      "equipment": "Hoist",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Removal": {
+      "slot": 5,
+      "ja": "撤去",
+      "equipment": "Truck",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Excavation": {
+      "slot": 6,
+      "ja": "掘削",
+      "equipment": "Excavator",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Footings": {
+      "slot": 7,
+      "ja": "基礎",
+      "equipment": "Crew",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Slab": {
+      "slot": 8,
+      "ja": "床版",
+      "equipment": "Mixer",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Frame": {
+      "slot": 9,
+      "ja": "躯体",
+      "equipment": "Hoist",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Roof": {
+      "slot": 10,
+      "ja": "屋根",
+      "equipment": "Hoist",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Facade": {
+      "slot": 11,
+      "ja": "外装",
+      "equipment": "Facade",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Services": {
+      "slot": 12,
+      "ja": "設備",
+      "equipment": "Services",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Fit-out": {
+      "slot": 13,
+      "ja": "内装",
+      "equipment": "Crew",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Landscaping": {
+      "slot": 14,
+      "ja": "外構",
+      "equipment": "Crew",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "Handover": {
+      "slot": 15,
+      "ja": "引き渡し",
+      "equipment": "Inspector",
+      "power": 1,
+      "dust": 1,
+      "time": 1
+    },
+    "RC casting": {
+      "slot": 9,
+      "ja": "RC打設",
+      "equipment": "Pump",
+      "power": 1.1,
+      "dust": 1,
+      "time": 1
+    },
+    "Steel erection": {
+      "slot": 9,
+      "ja": "鉄骨建方",
+      "equipment": "Tower crane",
+      "power": 1.35,
+      "dust": 0.7,
+      "time": 0.8
+    },
+    "Timber framing": {
+      "slot": 9,
+      "ja": "木造建方",
+      "equipment": "Mobile crane",
+      "power": 0.45,
+      "dust": 0.45,
+      "time": 0.5
+    },
+    "Ground screws": {
+      "slot": 3,
+      "ja": "回転杭",
+      "equipment": "Auger",
+      "power": 0.35,
+      "dust": 0.45,
+      "time": 0.45
+    },
+    "Bracing": {
+      "slot": 10,
+      "ja": "本締め",
+      "equipment": "Torque tool",
+      "power": 0.7,
+      "dust": 1,
+      "time": 1
+    },
+    "Truss erection": {
+      "slot": 9,
+      "ja": "トラス架設",
+      "equipment": "Crawler crane",
+      "power": 1.2,
+      "dust": 0.8,
+      "time": 0.85
+    },
+    "Cladding": {
+      "slot": 11,
+      "ja": "外壁パネル",
+      "equipment": "Lift",
+      "power": 0.8,
+      "dust": 1,
+      "time": 1
+    },
+    "Shoring": {
+      "slot": 6,
+      "ja": "山留め",
+      "equipment": "Sheet driver",
+      "power": 1.2,
+      "dust": 1,
+      "time": 1
+    },
+    "Piers": {
+      "slot": 7,
+      "ja": "橋脚",
+      "equipment": "Pier rig",
+      "power": 1.4,
+      "dust": 1,
+      "time": 1
+    },
+    "Bearings": {
+      "slot": 8,
+      "ja": "支承",
+      "equipment": "Jack",
+      "power": 0.7,
+      "dust": 1,
+      "time": 1
+    },
+    "Girder launch": {
+      "slot": 9,
+      "ja": "橋桁架設",
+      "equipment": "Launcher",
+      "power": 1.65,
+      "dust": 0.6,
+      "time": 1.5
+    },
+    "Deck pour": {
+      "slot": 10,
+      "ja": "床版打設",
+      "equipment": "Pump",
+      "power": 1.3,
+      "dust": 1,
+      "time": 1
+    },
+    "Guardrails": {
+      "slot": 11,
+      "ja": "防護柵",
+      "equipment": "Post driver",
+      "power": 1.2,
+      "dust": 1,
+      "time": 1
+    },
+    "Drainage": {
+      "slot": 12,
+      "ja": "排水",
+      "equipment": "Crew",
+      "power": 0.6,
+      "dust": 1,
+      "time": 1
+    },
+    "Paving": {
+      "slot": 13,
+      "ja": "舗装",
+      "equipment": "Paver",
+      "power": 1.25,
+      "dust": 1,
+      "time": 1
+    },
+    "Lane markings": {
+      "slot": 14,
+      "ja": "区画線",
+      "equipment": "Striper",
+      "power": 0.5,
+      "dust": 1,
+      "time": 1
+    },
+    "Milling": {
+      "slot": 3,
+      "ja": "切削",
+      "equipment": "Mill",
+      "power": 0.8,
+      "dust": 3,
+      "time": 0.6
+    },
+    "Trenching": {
+      "slot": 6,
+      "ja": "路床掘削",
+      "equipment": "Excavator",
+      "power": 1.1,
+      "dust": 1,
+      "time": 1
+    },
+    "Subgrade": {
+      "slot": 7,
+      "ja": "路床整形",
+      "equipment": "Grader",
+      "power": 0.85,
+      "dust": 1,
+      "time": 1
+    },
+    "Subbase": {
+      "slot": 8,
+      "ja": "路盤",
+      "equipment": "Roller",
+      "power": 1.3,
+      "dust": 1,
+      "time": 1
+    },
+    "Asphalt paving": {
+      "slot": 9,
+      "ja": "表層舗装",
+      "equipment": "Paver",
+      "power": 0.75,
+      "dust": 0.7,
+      "time": 0.6
+    },
+    "Rolling": {
+      "slot": 10,
+      "ja": "転圧",
+      "equipment": "Roller",
+      "power": 2,
+      "dust": 1,
+      "time": 1
+    },
+    "Kerbs": {
+      "slot": 11,
+      "ja": "縁石",
+      "equipment": "Crew",
+      "power": 0.5,
+      "dust": 1,
+      "time": 1
+    },
+    "Line paint": {
+      "slot": 13,
+      "ja": "路面標示",
+      "equipment": "Striper",
+      "power": 0.6,
+      "dust": 1,
+      "time": 1
+    },
+    "Strip-out": {
+      "slot": 3,
+      "ja": "内装撤去",
+      "equipment": "Breaker",
+      "power": 0.55,
+      "dust": 3,
+      "time": 1
+    },
+    "Isolate utilities": {
+      "slot": 6,
+      "ja": "設備切離し",
+      "equipment": "Crew",
+      "power": 0.2,
+      "dust": 0.1,
+      "time": 1
+    },
+    "Enclosure": {
+      "slot": 7,
+      "ja": "防音養生",
+      "equipment": "Lift",
+      "power": 0.6,
+      "dust": 1,
+      "time": 1
+    },
+    "Temporary props": {
+      "slot": 8,
+      "ja": "仮受け",
+      "equipment": "Jack",
+      "power": 0.8,
+      "dust": 1,
+      "time": 1
+    },
+    "Top-down removal": {
+      "slot": 9,
+      "ja": "上階から解体",
+      "equipment": "Crusher",
+      "power": 2.8,
+      "dust": 12,
+      "time": 1.4
+    },
+    "Crushing": {
+      "slot": 10,
+      "ja": "小割り",
+      "equipment": "Breaker",
+      "power": 2.5,
+      "dust": 9,
+      "time": 1
+    },
+    "Sorting": {
+      "slot": 11,
+      "ja": "分別",
+      "equipment": "Grapple",
+      "power": 1.3,
+      "dust": 4,
+      "time": 1
+    },
+    "Dust control": {
+      "slot": 12,
+      "ja": "散水",
+      "equipment": "Spray",
+      "power": 0.5,
+      "dust": 0.2,
+      "time": 1
+    },
+    "Backfill": {
+      "slot": 13,
+      "ja": "埋戻し",
+      "equipment": "Loader",
+      "power": 2,
+      "dust": 4,
+      "time": 1
+    },
+    "Haul rubble": {
+      "slot": 5,
+      "ja": "廃材搬出",
+      "equipment": "Dump truck",
+      "power": 1.7,
+      "dust": 6,
+      "time": 1
+    },
+    "Portal wall": {
+      "slot": 3,
+      "ja": "坑口支保",
+      "equipment": "Rig",
+      "power": 1.2,
+      "dust": 1,
+      "time": 1
+    },
+    "Launch shaft": {
+      "slot": 7,
+      "ja": "発進立坑",
+      "equipment": "Grab",
+      "power": 1.4,
+      "dust": 1,
+      "time": 1
+    },
+    "Shield setup": {
+      "slot": 8,
+      "ja": "機械組立",
+      "equipment": "Hoist",
+      "power": 0.7,
+      "dust": 1,
+      "time": 1
+    },
+    "Boring": {
+      "slot": 9,
+      "ja": "掘進",
+      "equipment": "TBM",
+      "power": 2.4,
+      "dust": 3,
+      "time": 2
+    },
+    "Lining": {
+      "slot": 10,
+      "ja": "覆工",
+      "equipment": "Erector",
+      "power": 0.9,
+      "dust": 1,
+      "time": 1
+    },
+    "Grouting": {
+      "slot": 11,
+      "ja": "裏込注入",
+      "equipment": "Pump",
+      "power": 0.55,
+      "dust": 1,
+      "time": 1
+    },
+    "Ventilation": {
+      "slot": 13,
+      "ja": "換気",
+      "equipment": "Fan",
+      "power": 1.1,
+      "dust": 1,
+      "time": 1
+    }
+  },
+  "templates": [
+    {
+      "name": "RC apartments",
+      "ja": "RC中層マンション",
+      "form": "building",
+      "structure": 1,
+      "materials": [
+        0,
+        1
+      ],
+      "scale": {
+        "front": 14,
+        "depth": 10,
+        "floors": 4,
+        "dig": 2,
+        "siteW": 32,
+        "siteD": 24
+      },
+      "context": 0,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Pile driving",
+        "Crane transfer",
+        "Removal",
+        "Excavation",
+        "Footings",
+        "Slab",
+        "RC casting",
+        "Roof",
+        "Facade",
+        "Services",
+        "Fit-out",
+        "Landscaping",
+        "Handover"
+      ],
+      "equipment": [
+        "Crew",
+        "Excavator",
+        "Facade",
+        "Hammer",
+        "Hoist",
+        "Inspector",
+        "Mixer",
+        "Pump",
+        "Services",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic",
+        "concrete"
+      ],
+      "focus": [
+        "settlement",
+        "noise"
+      ]
+    },
+    {
+      "name": "Steel tower",
+      "ja": "鉄骨高層ビル",
+      "form": "building",
+      "structure": 0,
+      "materials": [
+        0,
+        0
+      ],
+      "scale": {
+        "front": 18,
+        "depth": 14,
+        "floors": 18,
+        "dig": 5,
+        "siteW": 48,
+        "siteD": 28
+      },
+      "context": 1,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Pile driving",
+        "Crane transfer",
+        "Removal",
+        "Excavation",
+        "Footings",
+        "Slab",
+        "Steel erection",
+        "Bracing",
+        "Cladding",
+        "Services",
+        "Fit-out",
+        "Landscaping",
+        "Handover"
+      ],
+      "equipment": [
+        "Crew",
+        "Excavator",
+        "Hammer",
+        "Hoist",
+        "Inspector",
+        "Lift",
+        "Mixer",
+        "Services",
+        "Torque tool",
+        "Tower crane",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic"
+      ],
+      "focus": [
+        "wind",
+        "fall"
+      ]
+    },
+    {
+      "name": "Timber house",
+      "ja": "木造低層住宅",
+      "form": "building",
+      "structure": 2,
+      "materials": [
+        2,
+        2
+      ],
+      "scale": {
+        "front": 9,
+        "depth": 7,
+        "floors": 2,
+        "dig": 0.6,
+        "siteW": 26,
+        "siteD": 24
+      },
+      "context": 2,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Ground screws",
+        "Crane transfer",
+        "Removal",
+        "Excavation",
+        "Footings",
+        "Slab",
+        "Timber framing",
+        "Roof",
+        "Facade",
+        "Services",
+        "Fit-out",
+        "Landscaping",
+        "Handover"
+      ],
+      "equipment": [
+        "Auger",
+        "Crew",
+        "Excavator",
+        "Facade",
+        "Hoist",
+        "Inspector",
+        "Mixer",
+        "Mobile crane",
+        "Services",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic"
+      ],
+      "focus": [
+        "noise",
+        "vibration"
+      ]
+    },
+    {
+      "name": "Industrial hall",
+      "ja": "大スパン工場",
+      "form": "truss",
+      "structure": 0,
+      "materials": [
+        0,
+        0
+      ],
+      "scale": {
+        "front": 36,
+        "depth": 18,
+        "floors": 1,
+        "dig": 1,
+        "siteW": 56,
+        "siteD": 32
+      },
+      "context": 1,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Pile driving",
+        "Crane transfer",
+        "Removal",
+        "Excavation",
+        "Footings",
+        "Slab",
+        "Truss erection",
+        "Roof",
+        "Cladding",
+        "Services",
+        "Fit-out",
+        "Landscaping",
+        "Handover"
+      ],
+      "equipment": [
+        "Crawler crane",
+        "Crew",
+        "Excavator",
+        "Hammer",
+        "Hoist",
+        "Inspector",
+        "Lift",
+        "Mixer",
+        "Services",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic"
+      ],
+      "focus": [
+        "traffic",
+        "overturn"
+      ]
+    },
+    {
+      "name": "Bridge",
+      "ja": "橋梁架設",
+      "form": "bridge",
+      "structure": 0,
+      "materials": [
+        0,
+        0
+      ],
+      "scale": {
+        "front": 48,
+        "depth": 8,
+        "floors": 1,
+        "dig": 3,
+        "siteW": 64,
+        "siteD": 24
+      },
+      "context": 3,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Pile driving",
+        "Crane transfer",
+        "Removal",
+        "Shoring",
+        "Piers",
+        "Bearings",
+        "Girder launch",
+        "Deck pour",
+        "Guardrails",
+        "Drainage",
+        "Paving",
+        "Lane markings",
+        "Handover"
+      ],
+      "equipment": [
+        "Crew",
+        "Hammer",
+        "Hoist",
+        "Inspector",
+        "Jack",
+        "Launcher",
+        "Paver",
+        "Pier rig",
+        "Post driver",
+        "Pump",
+        "Sheet driver",
+        "Striper",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic",
+        "concrete",
+        "runoff"
+      ],
+      "focus": [
+        "fall",
+        "traffic"
+      ]
+    },
+    {
+      "name": "Road renewal",
+      "ja": "道路舗装",
+      "form": "road",
+      "structure": 1,
+      "materials": [
+        0,
+        1
+      ],
+      "scale": {
+        "front": 60,
+        "depth": 9,
+        "floors": 1,
+        "dig": 0.4,
+        "siteW": 76,
+        "siteD": 24
+      },
+      "context": 1,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Milling",
+        "Crane transfer",
+        "Removal",
+        "Trenching",
+        "Subgrade",
+        "Subbase",
+        "Asphalt paving",
+        "Rolling",
+        "Kerbs",
+        "Drainage",
+        "Line paint",
+        "Lane markings",
+        "Handover"
+      ],
+      "equipment": [
+        "Crew",
+        "Excavator",
+        "Grader",
+        "Hoist",
+        "Inspector",
+        "Mill",
+        "Paver",
+        "Roller",
+        "Striper",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic"
+      ],
+      "focus": [
+        "traffic",
+        "noise"
+      ]
+    },
+    {
+      "name": "Demolition",
+      "ja": "建物解体",
+      "form": "demolition",
+      "structure": 1,
+      "materials": [
+        1,
+        1
+      ],
+      "scale": {
+        "front": 16,
+        "depth": 12,
+        "floors": 5,
+        "dig": 0.5,
+        "siteW": 36,
+        "siteD": 26
+      },
+      "context": 0,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Strip-out",
+        "Crane transfer",
+        "Haul rubble",
+        "Isolate utilities",
+        "Enclosure",
+        "Temporary props",
+        "Top-down removal",
+        "Crushing",
+        "Sorting",
+        "Dust control",
+        "Backfill",
+        "Landscaping",
+        "Handover"
+      ],
+      "equipment": [
+        "Breaker",
+        "Crew",
+        "Crusher",
+        "Dump truck",
+        "Grapple",
+        "Hoist",
+        "Inspector",
+        "Jack",
+        "Lift",
+        "Loader",
+        "Spray",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic",
+        "survey"
+      ],
+      "focus": [
+        "dust",
+        "vibration"
+      ]
+    },
+    {
+      "name": "Tunnel",
+      "ja": "地下トンネル",
+      "form": "tunnel",
+      "structure": 1,
+      "materials": [
+        6,
+        1
+      ],
+      "scale": {
+        "front": 44,
+        "depth": 7,
+        "floors": 1,
+        "dig": 8,
+        "siteW": 62,
+        "siteD": 24
+      },
+      "context": 2,
+      "sequence": [
+        "Delivery",
+        "Unloading",
+        "Stacking",
+        "Portal wall",
+        "Crane transfer",
+        "Removal",
+        "Shoring",
+        "Launch shaft",
+        "Shield setup",
+        "Boring",
+        "Lining",
+        "Grouting",
+        "Drainage",
+        "Ventilation",
+        "Landscaping",
+        "Handover"
+      ],
+      "equipment": [
+        "Crew",
+        "Erector",
+        "Fan",
+        "Grab",
+        "Hoist",
+        "Inspector",
+        "Pump",
+        "Rig",
+        "Sheet driver",
+        "TBM",
+        "Truck"
+      ],
+      "receptors": [
+        "Timber house",
+        "RC building",
+        "Roadway",
+        "Buried pipe",
+        "Pedestrian zone",
+        "Site boundary"
+      ],
+      "rules": [
+        "noise",
+        "vibration",
+        "dust",
+        "fall",
+        "overturn",
+        "settlement",
+        "boundary",
+        "wind",
+        "utility",
+        "traffic",
+        "concrete",
+        "groundwater"
+      ],
+      "focus": [
+        "utility",
+        "settlement"
+      ]
+    }
+  ]
+}

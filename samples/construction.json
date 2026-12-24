@@ -1,0 +1,30 @@
+{
+  "origin": "sample",
+  "changes": [
+    {
+      "key": "area",
+      "value": 6.6,
+      "unit": "m²"
+    },
+    {
+      "key": "wall",
+      "value": 1,
+      "unit": "id"
+    },
+    {
+      "key": "crews",
+      "value": 1,
+      "unit": "teams"
+    },
+    {
+      "key": "height",
+      "value": 2,
+      "unit": "m"
+    }
+  ],
+  "prediction": {
+    "metric": "Contact pressure",
+    "value": 80.64890181818181,
+    "unit": "kPa"
+  }
+}

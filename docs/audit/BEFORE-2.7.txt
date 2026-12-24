@@ -1,0 +1,14 @@
+C1–C5 distance 51.85556864985669 35.4682957019364 required 37 pre [ 0, 1, 2, 3, 4 ] frame [ [ 0, 1, 2, 3, 4 ] ] frame duration 380
+jib 8 peak 2.227130462714874 reach 7.25335497647946 C2 undefined
+jib 19 peak 2.227130462714874 reach 7.25335497647946 C2 undefined
+restricted 0 [
+  'Overreach (restrict slew) · C1 / Site boundary',
+  'Overreach (restrict slew) · C1 / Roadway',
+  'Overreach (restrict slew) · C1 / Pedestrian zone'
+] undefined
+restricted 1 [
+  'Overreach (restrict slew) · C1 / Site boundary',
+  'Overreach (restrict slew) · C1 / Roadway',
+  'Overreach (restrict slew) · C1 / Pedestrian zone'
+] undefined
+Wind lock 17 238

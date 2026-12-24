@@ -1,0 +1,6 @@
+{
+  "origin": "sample",
+  "failure": "Material variability may reverse a marginal result.",
+  "worse": "Reduced parallelism can increase duration. Check queue and yield.",
+  "test": "Repeat with high source response and compare all targets."
+}

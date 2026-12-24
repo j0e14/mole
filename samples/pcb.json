@@ -1,0 +1,20 @@
+{
+  "origin": "sample",
+  "changes": [
+    {
+      "key": "balance",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "key": "ramp",
+      "value": 1,
+      "unit": "K/s"
+    }
+  ],
+  "prediction": {
+    "metric": "Warpage",
+    "value": 0,
+    "unit": "mm"
+  }
+}

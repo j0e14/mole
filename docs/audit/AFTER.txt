@@ -1,0 +1,63 @@
+Pipe [
+  31.83176942081173,
+  <2 empty items>,
+  12.818369040680917,
+  3.647849722788198,
+  7.25335497647946,
+  85.30172307692307
+] [
+  4.166666666666667,
+  <2 empty items>,
+  6.666666666666667,
+  2.5,
+  0,
+  66.66666666666667
+] Boundary [ 13.710767695130425, 85.16310329210056, <5 empty items> ] Worst {
+  i: 3,
+  j: 0,
+  value: 31.83176942081173,
+  limit: 4.166666666666667,
+  ratio: 7.639624660994815
+}
+Reach 7.25335497647946 distances [
+  18.794986369576314,
+  15.544679586260017,
+  5.280846543477247,
+  0,
+  10.821792498196416,
+  undefined
+] [
+  'Timber house / Vibration',
+  'Timber house / Noise',
+  'Roadway / Vibration',
+  'Roadway / Dust exposure',
+  'Roadway / Fall reach',
+  'Buried pipe / Vibration',
+  'Buried pipe / Settlement',
+  'Buried pipe / Differential',
+  'Buried pipe / Fall reach',
+  'Buried pipe / Added stress',
+  'Pedestrian zone / Vibration',
+  'Pedestrian zone / Noise',
+  'Pedestrian zone / Dust exposure',
+  'Site boundary / Vibration',
+  'Site boundary / Noise',
+  'Overreach (restrict slew) · C1 / Site boundary',
+  'Overreach (restrict slew) · C1 / Roadway',
+  'Overreach (restrict slew) · C1 / Pedestrian zone'
+]
+9.9 211 null []
+10 238 17 [ 'Strong wind stop' ]
+30 238 17 [ 'Strong wind stop' ]
+35 238 17 [ 'Strong wind stop', 'Secure equipment and prevent overturning' ]
+night 0 [ 33, 156, 316 ] [ 135, 1139, 328 ]
+night 1 [ 98, 474, 913 ] [ 427, 1532, 956 ]
+149 149 3.5133558656781507 0.07655063904125597 0
+150 150 3.5416893807239425 0.07716798290449194 0
+151 151 3.5545163797367754 0.0779423355233342 0
+160 160 3.6699593708522738 0.08499981547964489 0
+216 216 4.388271315570932 0.13214339923435206 0
+217 217 4.4010983145837645 0.13303100985611604 92.38826759617852
+245 245 4.760254286943093 0.15845904004748734 92.48751340733192
+AI 59.14252799999999 56.519999999999996 [ 'Site boundary / Vibration' ] true false 18 9
+AI 263.2299223112753 240.29494376702982 [ 'Roadway / Fall reach', 'Buried pipe / Differential' ] true true 16 9

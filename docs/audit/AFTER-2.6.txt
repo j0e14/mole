@@ -1,0 +1,22 @@
+crews / pile power / pile dB / overall peak 1 1.36173 102.3409 1.36173
+crews / pile power / pile dB / overall peak 2 1.36173 102.3409 2.01536
+crews / pile power / pile dB / overall peak 6 1.36173 102.3409 2.01536
+wall / boundary dB 0 82.1528
+wall / boundary dB 1 77.29948
+wall / boundary dB 2 72.13052
+night / RC limit dB 0 76.9382
+night / RC limit dB 1 71.9382
+front / mast X / site half-width / shifted mast flag 14 9 13 0
+front / mast X / site half-width / shifted mast flag 24 14 13 1
+tip tip % 133.35129 200.01795 slide % 0.05343 0.05343
+tip Error: Overturning moment · 133.351% → 200.018%
+slide tip % 74.77168 74.77168 slide % 162.26494 216.35325
+slide Error: Sliding · 162.265% → 216.353%
+scope tip % 40.01795 40.01795 slide % 0.06411 0.06411
+scope Error: Predict a response metric
+slew tip % 40.01795 40.01795 slide % 0.06411 0.06411
+slew rerun conditional error 0
+sample noise / pipe vibration / duration / flags 76.1322 15.91588 211 15
+sample noise / pipe vibration / duration / flags 74.42959 10.75398 265 10
+sample noise / pipe vibration / duration / flags 74.55196 66.84788 8787 30
+sample noise / pipe vibration / duration / flags 67.21899 33.42394 10247 24
