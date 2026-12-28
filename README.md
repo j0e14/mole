@@ -7,6 +7,13 @@ physics, process flow and constraints, rejecting proposals with stated reasons
 instead of accepting them on confidence. Open `Mole.html` locally in a current
 desktop browser — it is a single self-contained file with no runtime downloads.
 
+> **GenHacks submission note:** The GenHacks submission version is v2.12 as
+> of 2026-12-26 (deadline 2026-12-26 17:00 ET); the demo video shows the
+> 2.13V screen. The Visual update in this repository (lighting, shadows and
+> night mode) was added on 2026-12-29, after the deadline, and is not part
+> of the GenHacks submission. Please evaluate the submission as described on
+> Devpost.
+
 ## Roles and AI disclosure
 
 - **Jou Iguchi (project owner):** set the theme and requirements, decided which
