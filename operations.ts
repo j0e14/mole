@@ -30,7 +30,7 @@ export function settings(raw:any={}):Settings{
 export type Survey=[number,number,number][]
 export type Pack={x:Design,p:Plan,c:Settings,cloud:Survey,t:number,note:string,actual?:Record<number,[number,number]>}
 export function restore(raw:any):Pack{
- if(!raw||!raw.x||'temp' in raw.x||!Array.isArray(raw.cloud)||raw.cloud.length>1600||!Number.isFinite(raw.t)||typeof raw.note!=='string'||raw.note.length>500)throw Error('Mole 2.12 JSON')
+ if(!raw||!raw.x||'temp' in raw.x||!Array.isArray(raw.cloud)||raw.cloud.length>1600||!Number.isFinite(raw.t)||typeof raw.note!=='string'||raw.note.length>500)throw Error('Strata 2.13 JSON')
  check(raw.p,false)
  const x=defaults()
  for(const [k,v] of Object.entries(raw.x) as [string,number][]){

@@ -1,8 +1,7 @@
-Copyright (c) 2026 Mole contributors. All rights reserved.
+Copyright (c) 2026 Jou Iguchi
 
-This repository is published for viewing and evaluation only. No part of this
-work may be copied, modified, distributed, or used without prior written
-permission from the copyright holder.
+All rights reserved.
 
-Third-party components bundled in this repository remain under their own
-licenses; see THIRD_PARTY.txt.
+This repository is published for viewing and evaluation only. No permission is granted to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of this software or its documentation, except as expressly permitted in writing by the copyright holder.
+
+Third-party components bundled for offline use remain under their respective licenses; see THIRD_PARTY.txt.

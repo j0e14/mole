@@ -1,0 +1,1092 @@
+{
+  "methods": [
+    {
+      "id": "rc",
+      "en": "Cast-in-place concrete",
+      "ja": "現場打ちRC",
+      "unit": "floor",
+      "pitch": 1,
+      "before": [
+        "set",
+        "pit",
+        "pile",
+        "cage",
+        "base",
+        "test"
+      ],
+      "cycle": [
+        "bar",
+        "shutter",
+        "inspect",
+        "pour",
+        "strength",
+        "strip"
+      ],
+      "after": [
+        "seal",
+        "services+rooms",
+        "close"
+      ],
+      "focus": "pour"
+    },
+    {
+      "id": "steel",
+      "en": "Bolted steel frame",
+      "ja": "鉄骨建方",
+      "unit": "floor",
+      "pitch": 1,
+      "before": [
+        "set",
+        "pit",
+        "pile",
+        "cage",
+        "base",
+        "test",
+        "anchor"
+      ],
+      "cycle": [
+        "column",
+        "girder",
+        "plumb",
+        "torque",
+        "deck"
+      ],
+      "after": [
+        "roof",
+        "skin",
+        "services+rooms",
+        "close"
+      ],
+      "focus": "girder"
+    },
+    {
+      "id": "wood",
+      "en": "Post and beam",
+      "ja": "木造軸組",
+      "unit": "floor",
+      "pitch": 1,
+      "before": [
+        "set",
+        "pit",
+        "base",
+        "test",
+        "sill"
+      ],
+      "cycle": [
+        "post",
+        "beam",
+        "diagonal",
+        "floor"
+      ],
+      "after": [
+        "rafter",
+        "roof",
+        "seal",
+        "services",
+        "rooms",
+        "close"
+      ],
+      "focus": "beam"
+    },
+    {
+      "id": "hall",
+      "en": "Steel portal bays",
+      "ja": "鉄骨トラス架構",
+      "unit": "bay",
+      "pitch": 6,
+      "before": [
+        "set",
+        "pit",
+        "base",
+        "test",
+        "anchor",
+        "stage"
+      ],
+      "cycle": [
+        "portal",
+        "truss",
+        "tie",
+        "purlin"
+      ],
+      "after": [
+        "roof",
+        "skin",
+        "slab",
+        "finish",
+        "close"
+      ],
+      "focus": "truss"
+    },
+    {
+      "id": "bridge",
+      "en": "Crane-erected steel spans",
+      "ja": "鋼桁クレーン架設",
+      "unit": "span",
+      "pitch": 16,
+      "before": [
+        "set",
+        "divert",
+        "isolate",
+        "pier",
+        "bearing"
+      ],
+      "cycle": [
+        "launch",
+        "cross",
+        "panel",
+        "joint"
+      ],
+      "after": [
+        "pave",
+        "roll",
+        "rail",
+        "proof",
+        "reopen"
+      ],
+      "focus": "launch"
+    },
+    {
+      "id": "road",
+      "en": "Mill and overlay",
+      "ja": "切削オーバーレイ",
+      "unit": "section",
+      "pitch": 15,
+      "before": [
+        "set",
+        "divert"
+      ],
+      "cycle": [
+        "mill",
+        "sweep",
+        "tack",
+        "pave",
+        "roll",
+        "cool"
+      ],
+      "after": [
+        "stripe",
+        "reopen"
+      ],
+      "focus": "pave"
+    },
+    {
+      "id": "demo",
+      "en": "Top-down demolition",
+      "ja": "階上解体",
+      "unit": "descending",
+      "pitch": 1,
+      "before": [
+        "survey",
+        "isolate",
+        "net",
+        "soft"
+      ],
+      "cycle": [
+        "prop",
+        "mist",
+        "crush",
+        "cut",
+        "sort",
+        "haul"
+      ],
+      "after": [
+        "break",
+        "refill",
+        "close"
+      ],
+      "focus": "crush"
+    },
+    {
+      "id": "shield",
+      "en": "Segmental shield drive",
+      "ja": "シールド工法",
+      "unit": "ring",
+      "pitch": 1.5,
+      "before": [
+        "set",
+        "shaft",
+        "base",
+        "test",
+        "mount",
+        "face"
+      ],
+      "cycle": [
+        "thrust",
+        "ring",
+        "grout",
+        "monitor"
+      ],
+      "after": [
+        "receive",
+        "invert",
+        "services",
+        "proof",
+        "close"
+      ],
+      "focus": "thrust"
+    }
+  ],
+  "tasks": {
+    "set": {
+      "en": "Set out axes",
+      "ja": "墨出し",
+      "machine": "survey",
+      "minutes": 30,
+      "gate": "set"
+    },
+    "pit": {
+      "en": "Excavate and retain",
+      "ja": "掘削・山留め",
+      "machine": "dig",
+      "minutes": 120,
+      "gate": "pipe"
+    },
+    "pile": {
+      "en": "Install piles",
+      "ja": "杭施工",
+      "machine": "rig",
+      "minutes": 240,
+      "gate": "impact"
+    },
+    "cage": {
+      "en": "Tie footing cage",
+      "ja": "基礎配筋",
+      "machine": "tie",
+      "minutes": 110,
+      "gate": "bar"
+    },
+    "base": {
+      "en": "Cast foundations",
+      "ja": "基礎打設",
+      "machine": "pump",
+      "minutes": 100,
+      "gate": "pour"
+    },
+    "test": {
+      "en": "Check foundation release",
+      "ja": "基礎強度確認",
+      "machine": "test",
+      "minutes": 55,
+      "gate": "strength"
+    },
+    "bar": {
+      "en": "Tie wall reinforcement",
+      "ja": "壁・柱配筋",
+      "machine": "tie",
+      "minutes": 140,
+      "gate": "edge"
+    },
+    "shutter": {
+      "en": "Erect forms and shores",
+      "ja": "型枠・支保工組立",
+      "machine": "crane",
+      "minutes": 120,
+      "gate": "prop"
+    },
+    "inspect": {
+      "en": "Pre-pour inspection",
+      "ja": "打設前検査",
+      "machine": "test",
+      "minutes": 40,
+      "gate": "bar"
+    },
+    "pour": {
+      "en": "Pump walls and slab",
+      "ja": "壁・床打設",
+      "machine": "pump",
+      "minutes": 160,
+      "gate": "pour"
+    },
+    "strength": {
+      "en": "Cure and verify strength",
+      "ja": "養生・強度確認",
+      "machine": "test",
+      "minutes": 200,
+      "gate": "strength"
+    },
+    "strip": {
+      "en": "Strip forms in sequence",
+      "ja": "型枠順次解体",
+      "machine": "wrench",
+      "minutes": 70,
+      "gate": "strip"
+    },
+    "seal": {
+      "en": "Weatherproof shell",
+      "ja": "外壁・防水",
+      "machine": "drill",
+      "minutes": 160,
+      "gate": "edge"
+    },
+    "services": {
+      "en": "Install service runs",
+      "ja": "設備配管",
+      "machine": "drill",
+      "minutes": 120,
+      "gate": "service"
+    },
+    "rooms": {
+      "en": "Fit partitions",
+      "ja": "間仕切施工",
+      "machine": "saw",
+      "minutes": 160,
+      "gate": "service"
+    },
+    "close": {
+      "en": "Handover survey",
+      "ja": "完了検査",
+      "machine": "survey",
+      "minutes": 45,
+      "gate": "set"
+    },
+    "anchor": {
+      "en": "Verify anchor positions",
+      "ja": "アンカー位置確認",
+      "machine": "survey",
+      "minutes": 50,
+      "gate": "anchor"
+    },
+    "column": {
+      "en": "Fly and guy columns",
+      "ja": "柱建方・仮固定",
+      "machine": "tower",
+      "minutes": 110,
+      "gate": "guy"
+    },
+    "girder": {
+      "en": "Seat beams on temporary bolts",
+      "ja": "梁架設・仮ボルト",
+      "machine": "tower",
+      "minutes": 90,
+      "gate": "bolt"
+    },
+    "plumb": {
+      "en": "Survey verticality",
+      "ja": "建入れ直し",
+      "machine": "survey",
+      "minutes": 35,
+      "gate": "plumb"
+    },
+    "torque": {
+      "en": "Tension permanent bolts",
+      "ja": "高力ボルト本締め",
+      "machine": "wrench",
+      "minutes": 60,
+      "gate": "bolt"
+    },
+    "deck": {
+      "en": "Secure metal deck",
+      "ja": "デッキ敷設・固定",
+      "machine": "drill",
+      "minutes": 90,
+      "gate": "edge"
+    },
+    "roof": {
+      "en": "Fix roof panels",
+      "ja": "屋根葺き",
+      "machine": "drill",
+      "minutes": 110,
+      "gate": "edge"
+    },
+    "skin": {
+      "en": "Install cladding",
+      "ja": "外装取付",
+      "machine": "crane",
+      "minutes": 145,
+      "gate": "wind"
+    },
+    "sill": {
+      "en": "Anchor treated sill",
+      "ja": "土台敷き",
+      "machine": "wrench",
+      "minutes": 60,
+      "gate": "anchor"
+    },
+    "post": {
+      "en": "Stand posts and stay",
+      "ja": "柱建て・仮筋かい",
+      "machine": "crane",
+      "minutes": 40,
+      "gate": "guy"
+    },
+    "beam": {
+      "en": "Join timber beams",
+      "ja": "梁組み・仕口固定",
+      "machine": "hammer",
+      "minutes": 65,
+      "gate": "joint"
+    },
+    "diagonal": {
+      "en": "Fix shear braces",
+      "ja": "筋かい金物固定",
+      "machine": "drill",
+      "minutes": 50,
+      "gate": "brace"
+    },
+    "floor": {
+      "en": "Nail floor sheathing",
+      "ja": "床合板釘打ち",
+      "machine": "hammer",
+      "minutes": 45,
+      "gate": "edge"
+    },
+    "rafter": {
+      "en": "Assemble pitched roof",
+      "ja": "小屋組み",
+      "machine": "saw",
+      "minutes": 70,
+      "gate": "wind"
+    },
+    "stage": {
+      "en": "Assemble truss on ground",
+      "ja": "トラス地組み",
+      "machine": "wrench",
+      "minutes": 150,
+      "gate": "bolt"
+    },
+    "portal": {
+      "en": "Stand portal columns",
+      "ja": "側柱建方",
+      "machine": "crane",
+      "minutes": 70,
+      "gate": "guy"
+    },
+    "truss": {
+      "en": "Hoist paired trusses",
+      "ja": "トラス揚重",
+      "machine": "crane",
+      "minutes": 85,
+      "gate": "lateral"
+    },
+    "tie": {
+      "en": "Install roof-plane ties",
+      "ja": "水平ブレース固定",
+      "machine": "wrench",
+      "minutes": 50,
+      "gate": "brace"
+    },
+    "purlin": {
+      "en": "Secure purlins",
+      "ja": "母屋固定",
+      "machine": "drill",
+      "minutes": 55,
+      "gate": "edge"
+    },
+    "slab": {
+      "en": "Cast floor slab",
+      "ja": "土間打設",
+      "machine": "pump",
+      "minutes": 160,
+      "gate": "pour"
+    },
+    "finish": {
+      "en": "Power float floor",
+      "ja": "土間仕上げ",
+      "machine": "float",
+      "minutes": 80,
+      "gate": "strength"
+    },
+    "divert": {
+      "en": "Establish lane closure",
+      "ja": "車線規制設置",
+      "machine": "truck",
+      "minutes": 45,
+      "gate": "traffic"
+    },
+    "isolate": {
+      "en": "Isolate utilities",
+      "ja": "供給停止・縁切り",
+      "machine": "test",
+      "minutes": 65,
+      "gate": "isolate"
+    },
+    "pier": {
+      "en": "Build piers and abutments",
+      "ja": "橋脚・橋台築造",
+      "machine": "rig",
+      "minutes": 380,
+      "gate": "scour"
+    },
+    "bearing": {
+      "en": "Level bearing seats",
+      "ja": "支承据付",
+      "machine": "survey",
+      "minutes": 110,
+      "gate": "seat"
+    },
+    "launch": {
+      "en": "Set main girders",
+      "ja": "主桁架設",
+      "machine": "crane",
+      "minutes": 120,
+      "gate": "lateral"
+    },
+    "cross": {
+      "en": "Connect cross frames",
+      "ja": "横桁・対傾構連結",
+      "machine": "wrench",
+      "minutes": 90,
+      "gate": "brace"
+    },
+    "panel": {
+      "en": "Place precast deck",
+      "ja": "PCa床版架設",
+      "machine": "crane",
+      "minutes": 105,
+      "gate": "edge"
+    },
+    "joint": {
+      "en": "Grout deck joints",
+      "ja": "床版継手充填",
+      "machine": "pump",
+      "minutes": 65,
+      "gate": "strength"
+    },
+    "rail": {
+      "en": "Install parapets",
+      "ja": "高欄設置",
+      "machine": "drill",
+      "minutes": 85,
+      "gate": "edge"
+    },
+    "proof": {
+      "en": "As-built inspection",
+      "ja": "出来形検査",
+      "machine": "survey",
+      "minutes": 55,
+      "gate": "set"
+    },
+    "reopen": {
+      "en": "Remove traffic control",
+      "ja": "規制撤去・開放確認",
+      "machine": "truck",
+      "minutes": 25,
+      "gate": "traffic"
+    },
+    "mill": {
+      "en": "Mill existing surface",
+      "ja": "路面切削",
+      "machine": "mill",
+      "minutes": 35,
+      "gate": "traffic"
+    },
+    "sweep": {
+      "en": "Vacuum milled surface",
+      "ja": "切削面清掃",
+      "machine": "sweep",
+      "minutes": 14,
+      "gate": "dust"
+    },
+    "tack": {
+      "en": "Spray tack coat",
+      "ja": "乳剤散布",
+      "machine": "spray",
+      "minutes": 12,
+      "gate": "tack"
+    },
+    "pave": {
+      "en": "Lay hot mix",
+      "ja": "アスファルト敷均し",
+      "machine": "paver",
+      "minutes": 30,
+      "gate": "hot"
+    },
+    "roll": {
+      "en": "Compact mat",
+      "ja": "初転圧・仕上げ転圧",
+      "machine": "roller",
+      "minutes": 26,
+      "gate": "roll"
+    },
+    "cool": {
+      "en": "Check density and cooling",
+      "ja": "密度・温度確認",
+      "machine": "test",
+      "minutes": 28,
+      "gate": "cool"
+    },
+    "stripe": {
+      "en": "Restore road markings",
+      "ja": "区画線復旧",
+      "machine": "stripe",
+      "minutes": 45,
+      "gate": "traffic"
+    },
+    "survey": {
+      "en": "Hazardous material survey",
+      "ja": "有害物事前調査",
+      "machine": "test",
+      "minutes": 110,
+      "gate": "survey"
+    },
+    "net": {
+      "en": "Erect containment",
+      "ja": "防護棚・防音囲い",
+      "machine": "drill",
+      "minutes": 110,
+      "gate": "wind"
+    },
+    "soft": {
+      "en": "Strip internal finishes",
+      "ja": "内装材分別撤去",
+      "machine": "saw",
+      "minutes": 180,
+      "gate": "dust"
+    },
+    "prop": {
+      "en": "Shore working floor",
+      "ja": "下階支保工設置",
+      "machine": "wrench",
+      "minutes": 60,
+      "gate": "prop"
+    },
+    "mist": {
+      "en": "Wet down workface",
+      "ja": "散水・飛散防止",
+      "machine": "spray",
+      "minutes": 20,
+      "gate": "dust"
+    },
+    "crush": {
+      "en": "Nibble slab and beams",
+      "ja": "床・梁小割り",
+      "machine": "crusher",
+      "minutes": 120,
+      "gate": "collapse"
+    },
+    "cut": {
+      "en": "Remove columns",
+      "ja": "柱撤去",
+      "machine": "crusher",
+      "minutes": 65,
+      "gate": "collapse"
+    },
+    "sort": {
+      "en": "Sort steel and rubble",
+      "ja": "鉄・がら分別",
+      "machine": "dig",
+      "minutes": 45,
+      "gate": "stock"
+    },
+    "haul": {
+      "en": "Lower and haul out",
+      "ja": "がら降ろし・搬出",
+      "machine": "truck",
+      "minutes": 60,
+      "gate": "stock"
+    },
+    "break": {
+      "en": "Break foundations",
+      "ja": "基礎撤去",
+      "machine": "crusher",
+      "minutes": 110,
+      "gate": "pipe"
+    },
+    "refill": {
+      "en": "Backfill and grade",
+      "ja": "埋戻し整地",
+      "machine": "dig",
+      "minutes": 80,
+      "gate": "set"
+    },
+    "shaft": {
+      "en": "Sink launch shaft",
+      "ja": "発進立坑掘削",
+      "machine": "dig",
+      "minutes": 320,
+      "gate": "pipe"
+    },
+    "mount": {
+      "en": "Lower shield and assemble",
+      "ja": "シールド組立",
+      "machine": "crane",
+      "minutes": 290,
+      "gate": "lift"
+    },
+    "face": {
+      "en": "Check launch seal",
+      "ja": "発進防護確認",
+      "machine": "test",
+      "minutes": 55,
+      "gate": "face"
+    },
+    "thrust": {
+      "en": "Advance cutterhead",
+      "ja": "加圧掘進",
+      "machine": "shield",
+      "minutes": 65,
+      "gate": "face"
+    },
+    "ring": {
+      "en": "Erect segment ring",
+      "ja": "セグメント組立",
+      "machine": "erector",
+      "minutes": 34,
+      "gate": "pinch"
+    },
+    "grout": {
+      "en": "Fill tail void",
+      "ja": "裏込め注入",
+      "machine": "inject",
+      "minutes": 22,
+      "gate": "void"
+    },
+    "monitor": {
+      "en": "Read settlement points",
+      "ja": "沈下計測",
+      "machine": "survey",
+      "minutes": 14,
+      "gate": "settle"
+    },
+    "receive": {
+      "en": "Recover shield",
+      "ja": "到達・解体搬出",
+      "machine": "crane",
+      "minutes": 200,
+      "gate": "lift"
+    },
+    "invert": {
+      "en": "Construct invert",
+      "ja": "インバート施工",
+      "machine": "pump",
+      "minutes": 190,
+      "gate": "void"
+    }
+  },
+  "machines": {
+    "survey": {
+      "en": "Total station",
+      "ja": "トータルステーション",
+      "crew": "Surveyor · sight prism",
+      "crewJa": "測量工・視準",
+      "power": 0.09,
+      "dust": 0.01
+    },
+    "dig": {
+      "en": "Excavator",
+      "ja": "バックホウ",
+      "crew": "Banksman · signal",
+      "crewJa": "誘導員・手合図",
+      "power": 1.4,
+      "dust": 1.3
+    },
+    "rig": {
+      "en": "Pile rig",
+      "ja": "杭施工機",
+      "crew": "Rigger · align",
+      "crewJa": "玉掛工・位置誘導",
+      "power": 2.8,
+      "dust": 0.7
+    },
+    "tie": {
+      "en": "Rebar tier",
+      "ja": "結束機",
+      "crew": "Steel fixer · tie",
+      "crewJa": "鉄筋工・結束",
+      "power": 0.24,
+      "dust": 0.03
+    },
+    "pump": {
+      "en": "Boom pump",
+      "ja": "ポンプ車",
+      "crew": "Placer · guide hose",
+      "crewJa": "圧送工・筒先操作",
+      "power": 0.85,
+      "dust": 0.08
+    },
+    "test": {
+      "en": "Test kit",
+      "ja": "検査器具",
+      "crew": "Inspector · probe",
+      "crewJa": "検査員・測定",
+      "power": 0.07,
+      "dust": 0.01
+    },
+    "crane": {
+      "en": "Mobile crane",
+      "ja": "移動式クレーン",
+      "crew": "Rigger · signal",
+      "crewJa": "玉掛工・手合図",
+      "power": 1.1,
+      "dust": 0.12
+    },
+    "tower": {
+      "en": "Tower crane",
+      "ja": "タワークレーン",
+      "crew": "Erector · guide",
+      "crewJa": "鳶工・建方誘導",
+      "power": 1.3,
+      "dust": 0.06
+    },
+    "wrench": {
+      "en": "Torque wrench",
+      "ja": "トルクレンチ",
+      "crew": "Fitter · tighten",
+      "crewJa": "組立工・締付",
+      "power": 0.45,
+      "dust": 0.01
+    },
+    "drill": {
+      "en": "Impact driver",
+      "ja": "インパクト",
+      "crew": "Installer · fasten",
+      "crewJa": "取付工・締結",
+      "power": 0.58,
+      "dust": 0.12
+    },
+    "saw": {
+      "en": "Circular saw",
+      "ja": "丸のこ",
+      "crew": "Carpenter · cut",
+      "crewJa": "大工・切断",
+      "power": 0.7,
+      "dust": 0.55
+    },
+    "hammer": {
+      "en": "Nailer",
+      "ja": "釘打機",
+      "crew": "Carpenter · nail",
+      "crewJa": "大工・打込み",
+      "power": 0.54,
+      "dust": 0.03
+    },
+    "truck": {
+      "en": "Tipper",
+      "ja": "ダンプ",
+      "crew": "Marshal · flag",
+      "crewJa": "誘導員・旗振り",
+      "power": 0.9,
+      "dust": 0.42
+    },
+    "mill": {
+      "en": "Cold planer",
+      "ja": "切削機",
+      "crew": "Road crew · check depth",
+      "crewJa": "舗装工・深さ計測",
+      "power": 2.2,
+      "dust": 1.4
+    },
+    "sweep": {
+      "en": "Road sweeper",
+      "ja": "清掃車",
+      "crew": "Road crew · sweep",
+      "crewJa": "舗装工・掃き取り",
+      "power": 0.7,
+      "dust": 0.25
+    },
+    "spray": {
+      "en": "Spray unit",
+      "ja": "散布装置",
+      "crew": "Operator · fan spray",
+      "crewJa": "操作員・散布",
+      "power": 0.55,
+      "dust": 0.04
+    },
+    "paver": {
+      "en": "Paver",
+      "ja": "フィニッシャ",
+      "crew": "Road crew · rake",
+      "crewJa": "舗装工・レーキ均し",
+      "power": 1.35,
+      "dust": 0.21
+    },
+    "roller": {
+      "en": "Tandem roller",
+      "ja": "振動ローラー",
+      "crew": "Spotter · signal",
+      "crewJa": "誘導員・転圧誘導",
+      "power": 2.6,
+      "dust": 0.06
+    },
+    "stripe": {
+      "en": "Line marker",
+      "ja": "ラインマーカー",
+      "crew": "Painter · mark",
+      "crewJa": "区画線工・塗布",
+      "power": 0.36,
+      "dust": 0.02
+    },
+    "float": {
+      "en": "Power trowel",
+      "ja": "トロウェル",
+      "crew": "Finisher · steer",
+      "crewJa": "左官工・押し均し",
+      "power": 0.36,
+      "dust": 0.04
+    },
+    "crusher": {
+      "en": "Hydraulic crusher",
+      "ja": "油圧圧砕機",
+      "crew": "Spotter · signal",
+      "crewJa": "監視員・退避合図",
+      "power": 2.45,
+      "dust": 2.1
+    },
+    "shield": {
+      "en": "Shield TBM",
+      "ja": "シールド機",
+      "crew": "Operator · steer",
+      "crewJa": "機長・掘進操作",
+      "power": 1.9,
+      "dust": 0.26
+    },
+    "erector": {
+      "en": "Segment erector",
+      "ja": "エレクター",
+      "crew": "Miner · bolt",
+      "crewJa": "坑内工・締結",
+      "power": 0.94,
+      "dust": 0.09
+    },
+    "inject": {
+      "en": "Grout plant",
+      "ja": "注入設備",
+      "crew": "Miner · grout",
+      "crewJa": "坑内工・注入",
+      "power": 0.5,
+      "dust": 0.02
+    }
+  },
+  "gates": {
+    "set": {
+      "en": "Alignment drift → verify control points",
+      "ja": "位置ずれ → 基準点照合"
+    },
+    "pipe": {
+      "en": "Utility strike → confirm trial pit",
+      "ja": "埋設物接触 → 試掘位置確認"
+    },
+    "impact": {
+      "en": "Ground vibration → check monitoring log",
+      "ja": "地盤振動 → 計測記録確認"
+    },
+    "bar": {
+      "en": "Concealed defects → inspect before pour",
+      "ja": "隠蔽部 → 配筋検査"
+    },
+    "pour": {
+      "en": "Form pressure → check shores and pour rate",
+      "ja": "型枠側圧 → 支保工・打設速度確認"
+    },
+    "strength": {
+      "en": "Low early strength → verify release record",
+      "ja": "初期強度不足 → 強度記録確認"
+    },
+    "edge": {
+      "en": "Open edge → verify edge protection",
+      "ja": "端部墜落 → 端部養生確認"
+    },
+    "prop": {
+      "en": "Deck overload → inspect shoring",
+      "ja": "床過荷重 → 支保工点検"
+    },
+    "strip": {
+      "en": "Premature release → verify stripping order",
+      "ja": "早期撤去 → 解体順確認"
+    },
+    "service": {
+      "en": "Trade clash → check separation",
+      "ja": "工種交錯 → 作業区画確認"
+    },
+    "anchor": {
+      "en": "Misfit → check bolt pattern",
+      "ja": "取付誤差 → アンカー照合"
+    },
+    "guy": {
+      "en": "Free-standing post → check temporary stays",
+      "ja": "独立柱の不安定 → 仮固定確認"
+    },
+    "bolt": {
+      "en": "Temporary connection → verify bolt log",
+      "ja": "仮接合中 → 締付記録確認"
+    },
+    "plumb": {
+      "en": "Accumulated lean → verify survey",
+      "ja": "傾斜累積 → 建入れ測定"
+    },
+    "wind": {
+      "en": "Wind catch → verify fixing",
+      "ja": "吹上げ → 固定確認"
+    },
+    "joint": {
+      "en": "Unseated joint → check connectors",
+      "ja": "仕口の浮き → 接合確認"
+    },
+    "brace": {
+      "en": "Unbraced frame → verify diagonals",
+      "ja": "面外変形 → 筋かい・ブレース確認"
+    },
+    "lateral": {
+      "en": "Lateral instability → verify temporary restraints",
+      "ja": "横倒れ → 仮拘束確認"
+    },
+    "traffic": {
+      "en": "Live lane → confirm closure and marshal",
+      "ja": "一般交通との交錯 → 規制・誘導確認"
+    },
+    "isolate": {
+      "en": "Live services → verify disconnection",
+      "ja": "活線 → 切離確認"
+    },
+    "scour": {
+      "en": "Water exposure → check working platform",
+      "ja": "増水 → 作業構台確認"
+    },
+    "seat": {
+      "en": "Bearing slip → verify seating",
+      "ja": "支承ずれ → 据付確認"
+    },
+    "dust": {
+      "en": "Dust escape → check suppression",
+      "ja": "飛散 → 集塵・散水確認"
+    },
+    "tack": {
+      "en": "Bond loss → check coverage",
+      "ja": "層間剥離 → 散布状態確認"
+    },
+    "hot": {
+      "en": "Hot material → verify exclusion",
+      "ja": "高温合材 → 立入制限確認"
+    },
+    "roll": {
+      "en": "Reversing plant → confirm clear lane",
+      "ja": "後進接触 → 転圧帯確認"
+    },
+    "cool": {
+      "en": "Early traffic → check temperature record",
+      "ja": "早期開放 → 温度記録確認"
+    },
+    "survey": {
+      "en": "Unidentified materials → verify survey",
+      "ja": "有害物不明 → 調査確認"
+    },
+    "collapse": {
+      "en": "Unstable remnant → verify cut sequence",
+      "ja": "残存部不安定 → 撤去順序確認"
+    },
+    "stock": {
+      "en": "Debris surcharge → verify clear floor",
+      "ja": "がら堆積 → 搬出確認"
+    },
+    "lift": {
+      "en": "Suspended equipment → verify lift plan",
+      "ja": "吊り荷 → 揚重計画確認"
+    },
+    "face": {
+      "en": "Face loss → review pressure record",
+      "ja": "切羽不安定 → 圧力記録確認"
+    },
+    "pinch": {
+      "en": "Erector pinch → verify exclusion",
+      "ja": "挟まれ → 可動域確認"
+    },
+    "void": {
+      "en": "Tail void → verify grout volume",
+      "ja": "テールボイド → 注入量確認"
+    },
+    "settle": {
+      "en": "Surface movement → check survey trend",
+      "ja": "地表変位 → 沈下計測確認"
+    }
+  }
+}

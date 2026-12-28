@@ -1,3 +1,5 @@
+import {Canvas} from './Execution.tsx'
+import {methodPlan,methods,workEnd} from './method.ts'
 import React,{useMemo,useState} from 'react'
 import {type Design,type Plan,type Result,solve,worst,targets,inputs} from './engine.ts'
 import {catalog,contexts,recipe,library} from './catalog.ts'
@@ -16,7 +18,9 @@ export function Builder({r,p,jp,tr,load,save,saved,view}:Props){
  const l=(ja:string,en:string)=>jp?ja:en
  const [d,set]=useState<Design>(()=>{const z=preset(r.x.recipe||1);return r.x.recipe?Object.fromEntries(Object.keys(z).map(k=>[k,r.x[k]])):z}),[error,E]=useState('')
  const {x,p:plan}=useMemo(()=>generate(d),[d])
- const z=useMemo(()=>solve(x,plan),[x,plan])
+ const z=useMemo(()=>solve(x,methodPlan(x)),[x])
+ const focus=z.jobs.find(j=>j.key===methods[x.recipe-1].focus)
+ const viewTime=Math.min(workEnd(z),focus.from+.46*focus.dur)
  const t=recipe(x),w=worst(z)
  const change=(k:string,v:number)=>{
  const patch={...d,[k]:v}
@@ -30,7 +34,7 @@ export function Builder({r,p,jp,tr,load,save,saved,view}:Props){
  return <div className="buildLab">
  <div className="row"><b>{l('共通エンジン · 8工種','One engine · eight sites')}</b>
  <button onClick={()=>load({x:r.x,p},false,true)}>{l('現在案に戻る','Back to current')}</button>
- {!!r.x.recipe&&<button onClick={()=>save(packSite(r.x,p),'Mole-current')}>{l('現在案を保存','Save current')}</button>}
+ {!!r.x.recipe&&<button onClick={()=>save(packSite(r.x,p),'Strata-current')}>{l('現在案を保存','Save current')}</button>}
  <label>{l('復元','Restore')} <input type="file" accept=".json" onChange={e=>e.target.files?.[0]&&read(e.target.files[0])}/></label></div>
  {error&&<p className="red" role="alert">? {error}</p>}
  <div className="tiles">{catalog.map((v,i)=><button key={i} aria-pressed={d.recipe===i+1} onClick={()=>set(preset(i+1,d.variant))}>{jp?v.ja:v.name}<small>{v.focus.map(tr).join(' · ')} {saved[i+1]?'●':''}</small></button>)}</div>
@@ -43,7 +47,7 @@ export function Builder({r,p,jp,tr,load,save,saved,view}:Props){
  {dropdown('shape',l('敷地','Lot'),jp?['矩形','台形','L字']:['Rectangle','Trapezoid','L-shaped'])}
  {dropdown('season',l('季節','Season'),jp?['春','夏','秋','冬']:['Spring','Summer','Autumn','Winter'])}
  {dropdown('night',l('時間帯','Shift'),jp?['昼','夜']:['Day','Night'])}
- {['building','demolition','truss'].includes(t.form)&&range('floors',l('階数','Levels'),1,40)}
+ {['building','demolition'].includes(t.form)&&range('floors',l('階数','Levels'),1,40)}
  {range('front',l('スパン・延長','Span / length'),4,90,.5)}
  {range('depth',l('幅','Width'),4,60,.5)}
  {range('dig',l('掘削深さ','Dig depth'),0,30,.1)}
@@ -51,19 +55,19 @@ export function Builder({r,p,jp,tr,load,save,saved,view}:Props){
  {range('siteD',l('敷地奥行','Site depth'),22,240)}
  {range('wind',l('風速','Wind'),0,35,.5)}{range('rain',l('雨量','Rain'),0,30)}
  </section><section>
- {view(z,z.total)}
+ <div className="methodPreview"><Canvas r={z} jp={jp} w={viewTime} plan={false} follow={false} reset={0}/></div>
  <h3>{jp?t.ja:t.name} · {Math.round(z.physical.land.area)} m²</h3>
- <p>{z.total} min · {x.cranes} {l('台','crane(s)')} · {x.qty} pcs · {z.failures.length} {l('件','flags')}</p>
+ <p>{z.total} min · {z.jobs.filter(j=>j.lift).length} {l('揚重工程','hoist tasks')} · {x.qty} pcs · {z.failures.length} {l('件','flags')}</p>
  <p>▲ {tr(targets[w.i])} / {tr(z.labels[w.j])} {w.value.toFixed(2)} / {w.limit.toFixed(2)} {z.u[w.j]}</p>
  <p>{z.physical.hard.length>0&&'× '+z.physical.hard.join(' · ')+' / '}{z.stopAt!==null?'× '+tr('Strong wind stop')+' · '+z.stopAt+' min':l('仮定による比較 · 応答 ±20%','Illustrative · response ±20%')}</p>
- <div className="row"><button className="blue" onClick={()=>load({x,p:plan},false,false)}>{l('この現場を開く','Open site')}</button><button onClick={()=>load({x,p:plan},true,false)}>▶ 90s</button><button onClick={()=>save(packSite(x,plan),'Mole-'+d.variant)}>{l('生成案保存','Save draft')}</button></div>
+ <div className="row"><button className="blue" onClick={()=>load({x,p:plan},false,false)}>{l('この現場を開く','Open site')}</button><button onClick={()=>load({x,p:plan},true,false)}>▶ 90s</button><button onClick={()=>save(packSite(x,plan),'Strata-'+d.variant)}>{l('生成案保存','Save draft')}</button></div>
  {saved[d.recipe]&&<button onClick={()=>load(saved[d.recipe],false,true)}>{l('前回の編集を復元','Resume edits')} · {saved[d.recipe].x.variant}</button>}
  {saved[0]&&<button onClick={()=>load(saved[0],false,true)}>{l('元の都市工事へ','Restore original site')}</button>}
- <p>{l('機材','Equipment')} · {t.equipment.join(' / ')}</p>
+ <p>{l('機材','Equipment')} · {[...new Set(z.jobs.map(j=>jp?j.e.ja:j.e.en))].join(' / ')}</p>
  <p>{l('荷材','Cargo')} · {tr(inputs.material[6]![x.material])} · {tr(inputs.structure[6]![x.structure])}</p>
- <p>{t.sequence.length} {l('工程','stages')} · {plan.order.map(i=>tr(t.sequence[i])).join(' → ')}</p>
+ <p>{z.jobs.length} {l('工程','tasks')} · {z.jobs.filter(j=>!j.zone||j.zone===1).map(j=>jp?j.ja:j.en).join(' → ')}</p>
  <small>{l('施工計画の比較専用。実測未検証。','Planning screen only. No field validation.')}</small>
  </section></div>
- <Trio {...{view,jp}}/>
+ <b>{l('従来の16工程・比較用プレビューと90秒ガイド','16-stage reference preview and 90s guide')}</b><Trio {...{view,jp}}/>
  </div>
 }

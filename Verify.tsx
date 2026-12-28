@@ -48,7 +48,7 @@ export function Verify({r,p,jp,tr,input,go,calibrate}:Props&{input:(k:string)=>R
  </>}
  </div>
 }
-export function Tour({r,p,jp,view,exit,record}:Props&{view:(z:Result,t:number,i:number,l:number)=>React.ReactNode,exit:(n:number,proposal?:string)=>void,record:(o:any)=>void}){
+export function Tour({r,p,jp,view,exit,record}:Props&{view:(z:Result,t:number,i:number,l:number,guide?:number)=>React.ReactNode,exit:(n:number,proposal?:string)=>void,record:(o:any)=>void}){
  const [t,T]=useState(0),[play,P]=useState(true)
  const s=useMemo(()=>story(r,p),[r])
  useEffect(()=>{if(!play)return
@@ -69,8 +69,8 @@ export function Tour({r,p,jp,view,exit,record}:Props&{view:(z:Result,t:number,i:
  ['The proposed controls also carry an emissions cost.',fmt(fixed.derived['Emissions estimate'][0])+' kg CO₂e'],
  ['Open issues still require a human decision.',fixed.failures.length+' flags'],
  ['Inspect the final state before choosing a plan.',Math.round(cursor/z.total*100)+'%']]
- return <div className="tour"><div className="row"><b>MOLE　/　OFFLINE SAMPLE</b><button onClick={()=>P(!play)}>{play?'Ⅱ Pause':'▶ Play'}</button><button onClick={()=>exit(cursor,step>=3?JSON.stringify(s.fixed):undefined)}>{jp?'手動操作へ':'Take control'}</button></div>
- {step===6?<Trio jp={false} view={(o,n)=>view(o,n,0,5)}/>:view(z,cursor,step===0?a.i:3,step===7?5:step===0?[0,1,2,3,3,4,3][a.j]:3)}
+ return <div className="tour"><div className="row"><b>STRATA　/　OFFLINE SAMPLE</b><button onClick={()=>P(!play)}>{play?'Ⅱ Pause':'▶ Play'}</button><button onClick={()=>exit(cursor,step>=3?JSON.stringify(s.fixed):undefined)}>{jp?'手動操作へ':'Take control'}</button></div>
+ {step===6?<Trio jp={false} view={(o,n)=>view(o,n,0,5)}/>:view(z,cursor,step===0?a.i:3,step===7?5:step===0?[0,1,2,3,3,4,3][a.j]:3,t)}
  <div className="caption"><span>{lines[step][0]}</span><strong>{lines[step][1]}</strong></div>
  <input type="range" aria-label="Guide time" min="0" max="90" step=".1" value={t} onChange={e=>T(+e.target.value)}/></div>
 }

@@ -1,3 +1,5 @@
+import {skyAt} from './light.ts'
+import {facade,type Draw} from './districtArt.ts'
 import {front,sweep} from './field.ts'
 import {dustAt} from './sources.ts'
 import {sector,reachRatio,towerX,frameYaw,auxPose} from './envelope.ts'
@@ -26,7 +28,7 @@ export function mesh(r:Result){
 import {points,pathPoint} from './terrain.ts'
 import {footprint,positions,activity,g,elapsed,motion,instant,running} from './engine.ts'
 import type {Result} from './engine.ts'
-export const home=()=>({angle:.57,pitch:.56,zoom:1,task:-1,focus:0,x:0,y:0})
+export const home=()=>({angle:.57,pitch:.48,zoom:1,task:-1,focus:0,x:0,y:0})
 export function body(r:Result,seconds:number){
 let {x,physical:q}=r,h=x.drop,v=0,s=0,a=0,w=0,u=x.speed
 for(let i=0;i<Math.floor(Math.min(seconds,10)*120);i++){
@@ -75,6 +77,8 @@ if(!r.b&&!cam.focus&&(q.template?.form==='demolition'||t>jobs[8].start)){
  const y=x.storey*x.floors*(q.template?.form==='demolition'?1-elapsed(jobs[9],t)/jobs[9].dur:elapsed(jobs[9],t)/jobs[9].dur)
  scale=Math.min(scale,Math.min(width/65,height/51)*cam.zoom*36/(y+18));cam={...cam,y:cam.y+scale*y*.33}
 }
+const sky=skyAt(x.night,x.clock,t)
+gpu?.sun?.set(gpu.renderer,r.b?null:sky,72)
 gpu?.begin(width,height,dpr,scale,A,B,C,D,cam.x,cam.y)
 let xray=false
 type P=[number,number]
@@ -109,9 +113,13 @@ let queue:[number,()=>void][]=[]
 function obj(a:number,b:number,fn:()=>void){queue.push([a*B+b*A,fn])}
 function flush(){queue.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]());queue=[]}
 function shadow(a:number,b:number,w:number,d:number,h:number){rect(a+h*.24,b-h*.15,w+h*.5,d+h*.3,'#3b4f6925')}
+let labeled=false
 function label(a:number,b:number,y:number,name:string,on=false){
 let [l,m]=proj(a,b,y);c.font='600 11px -apple-system, sans-serif';let w=c.measureText(name).width+20
 if((l-w/2<345&&m<250)||m>height-138||l<w/2+4||l>width-w/2-4||m<65||m>height-72)return
+const at=(canvas as any).pointer
+if(labeled||!on&&(!at||Math.hypot(at[0]-l,at[1]-m)>55))return
+labeled=true
 line([l,m],[l,m-16],'#536478');circle(l,m,3,'#334155')
 c.beginPath();c.roundRect(l-w/2,m-37,w,23,5);c.fillStyle=on?'#225ce2':'#ffffffef';c.shadowBlur=5;c.shadowColor='#22335233';c.fill();c.shadowBlur=0;c.fillStyle=on?'white':'#283952';c.textAlign='center';c.fillText(name,l,m-21)
 }
@@ -242,12 +250,14 @@ if(layer===4){
 if(!trial&&M.carrying){ring(M.mx,M.mz,q.craneStats[0].reach,'#d52d20',2);line(proj(M.mx,M.mz),proj(M.mx,M.mz,M.height),'#cf412500',1)}
 }
 let pts=positions(x.distance,x)
+const art:Draw={box:(u,v,y,l,d,h,col)=>block(u,v,l,d,h,col,y),pad:(u,v,y,l,d,col)=>rect(u,v,l,d,col,y),rod:(a,b,col,d=.1)=>line(proj(...a),proj(...b),col,Math.max(.8,d*scale)),face:(v,col)=>poly(v.map(p=>proj(...p)),col)}
 function building(a:number,b:number,w:number,d:number,h:number,main=false,kind=0){
 let loc=proj(a,b)
 if(cam.focus&&a*B+b*A>11&&!main)return
 if(loc[0]<-scale*16||loc[0]>width+scale*16||loc[1]<-scale*15||loc[1]>height+(h+10)*scale)return
 shadow(a,b,w,d,h)
 obj(a,b,()=>{
+if(!main&&h>0){facade(art,a,b,w,d,h,Math.floor(a*3+b),sky.night,scale>10&&Math.hypot(a,b)<30);return}
 let id=kind,now=main?instant(r,id,t):[],lag=Math.hypot(a,b)/q.wave/180
 const response=(now[0]||0)/r.limits[id][0],pulse=(M.beat-lag+100)%1
 const shake=M.pile&&M.beat>=lag?Math.sin(pulse*12)*Math.exp(-pulse*3)*Math.min(6,response*2.4):0
@@ -335,9 +345,9 @@ function walker(a:number,b:number,staff=false,direct=false){
   line(proj(a,b,.85),proj(a+sign*.12,b+sign*step,0),'#24374e',Math.max(1,scale*.15))
   line(proj(a,b,1.15),proj(a+sign*.44,b-step,direct?1.55+step:.8),'#24374e',Math.max(1,scale*.13))
  }
- block(a,b,.42,.34,.68,staff?'#ff830a':'#2964aa',.7);block(a,b,.3,.3,.32,'#bc8967',1.38);block(a,b,.42,.43,.19,staff?'#ffdf44':'#31445a',1.66)
+ block(a,b,.5,.4,.68,staff?'#ff830a':'#374e63',.7);block(a,b,.3,.3,.32,'#bc8967',1.38);block(a,b,.42,.43,.19,staff?'#ffdf44':'#31445a',1.66)
  if(staff){
- block(a,b,.44,.36,.105,'#f4fbc3',.96)
+ block(a,b,.51,.41,.105,'#f4fbc3',.96)
  const u=a+.44,v=b-step,y=direct?1.55+step:.8
  line(proj(u,v,y),proj(u+.32,v,direct?y+.58:y+.6+step),'#58381c',Math.max(1,scale*.09))
  block(u+.32,v,direct?.11:.38,.14,direct?.55:.16,direct?'#ff4315':'#384f5c',direct?y+.28:y+.53+step)

@@ -41,7 +41,7 @@ export function workbook(p:Plan){
  const rows=table(p).map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" '+(i&&![1,2].includes(j)?'><v>'+v+'</v>':'t="inlineStr"><is><t>'+v+'</t></is>')+'</c>').join('')+'</row>').join('')
  return zipSync({'[Content_Types].xml':strToU8('<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'),
  '_rels/.rels':link('officeDocument','xl/workbook.xml'),'xl/_rels/workbook.xml.rels':link('worksheet','worksheets/sheet1.xml'),
- 'xl/workbook.xml':strToU8('<workbook xmlns="'+main+'" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets><sheet name="Mole" sheetId="1" r:id="rId1"/></sheets></workbook>'),
+ 'xl/workbook.xml':strToU8('<workbook xmlns="'+main+'" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets><sheet name="Strata" sheetId="1" r:id="rId1"/></sheets></workbook>'),
  'xl/worksheets/sheet1.xml':strToU8('<worksheet xmlns="'+main+'"><sheetData>'+rows+'</sheetData></worksheet>')})
 }
 export function parseRows(rows:string[][],p:Plan){

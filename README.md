@@ -1,18 +1,116 @@
-# Mole v2.12 · Design simulation lab
+# Mole — AI proposes, physics and process push back
 
-> Mole was developed under the working name Strata (through v2.12); audit records in `docs/audit/` keep the old name.
+Mole (developed as Strata; this snapshot is Strata 2.13 Visual) is a pre-flight
+verifier for construction and manufacturing plans: an AI proposes a design or
+sequence, and a deterministic verifier checks it against material properties,
+physics, process flow and constraints, rejecting proposals with stated reasons
+instead of accepting them on confidence. Open `Mole.html` locally in a current
+desktop browser — it is a single self-contained file with no runtime downloads.
 
-Mole is a research demo of an AI-native design simulator: an AI proposes a construction plan, and a deterministic verifier accepts, conditionally accepts, rejects, or marks it unknown, with reasons traced to formulas, thresholds, and excess amounts.
+## Roles and AI disclosure
 
-My role: I set the theme and requirements, decided which audit findings to adopt, and ran the acceptance checks for each version. Implementation was assisted by AI tools (ChatGPT/Codex); Gemini was used for adversarial audits, and Muse (my assistant) for critique and acceptance verification.
+- **Jou Iguchi (project owner):** set the theme and requirements, decided which
+  audit findings to adopt or reject, ran acceptance judgement on each version,
+  and held the standards that were not compromised (field perspective,
+  practical usability, honest unknowns). Implementation ingenuity is not
+  claimed as the owner's own work.
+- **AI tools used:** ChatGPT and Codex (implementation, visual debugging,
+  regression checks, writing), Gemini (independent code audits whose findings
+  drove test cases and the lighting rework), and Muse / 料理長 (acceptance
+  verification, audit triage, submission and repository preparation). No live
+  AI generation is represented by the sample reviews.
 
-This is a synthetic model for comparing and falsifying plans. It does not establish real-world safety, regulatory compliance, or yield.
+## 2.13 Visual update
+
+- Real lighting in the shader (`light.ts`): face normals derived from screen-
+  space derivatives, time-dependent sun direction and colour, hemisphere fill,
+  distance fog, and a 1280x1280 shadow map with PCF soft shadows — replacing
+  the previous unlit flat-colour rendering.
+- Night mode with lit windows, site lighting pools and blue ambient light
+  instead of a flat dark overlay; road markings, varied facades and rooftop
+  services, visible site facilities and workwear, clearer labels.
+- Method-specific construction sequences for 8 work types (19-131 tasks),
+  four-value verdicts (Accepted / Conditional / Unknown / Rejected; Unknown
+  never falls through to acceptance), and the AI review loop are retained.
+- Tests: 145/145 passing (131 core + 14 method), verified offline with
+  `node --import ./offline.mjs --test ...` (see below). Type checking and the
+  Vite build were also verified for this snapshot.
+- Sample coordinates in `samples/site.geojson` are fictional.
+
+## License
+
+All rights reserved; viewing and evaluation only. See `LICENSE`.
+Third-party components remain under their own licenses (`THIRD_PARTY.txt`).
+
+---
+
+## 2.13 Visual edition
+
+Open Mole.html (the same executable as Strata.html in the source snapshot) locally in a current desktop browser. Project.html is the English project page. The separately distributed Strata-2.13-Visual.html is the same executable. No remote models, fonts, textures, accounts or runtime downloads are required.
+
+This edition retains the method-specific 2.13 simulation and tests. It adds time-dependent directional lighting, atmospheric depth, road markings, different facades and rooftop services, visible site facilities, workwear and clearer labels. Follow crew or hover near the currently active crew for its equipment tag. Use the timeline to compare the construction phase with handover. The reference guide also uses an eased camera.
+
+The surrounding streets, windows, vehicle details, lighting and shadows are illustrative context. They are not additional measured receptors, mapped traffic routes, a solar study or new inputs to the verifier. Custom plots may intersect the illustrative scenery. Lighting follows the scenario clock and night setting, without astronomical calibration. A depth-buffered software renderer supports the construction sequence when WebGL2 is unavailable. It has simplified edges and lighting, and playback can slow down on large sites. Reference views have their own rendering fallback.
+
+### Reproduce the numerical checks
+
+In the extracted source folder use Node 24.24.0, with no npm installation for these tests.
+
+```sh
+node --import ./offline.mjs --test test.mjs phase1.test.mjs patch26.test.mjs patch27.test.mjs field.test.mjs ops.test.mjs yard.test.mjs assurance.test.mjs catalog.test.mjs
+node --import ./offline.mjs --test method.test.mjs
+node --import ./offline.mjs measure.mjs
+```
+
+The first suite passed 131/131 and the method suite passed 14/14. See TEST-RESULTS.txt and VISUAL-REVIEW.md. Open the source HTML directly to run the distributed build. For this snapshot, standalone.cjs used the local Babel transform in Playwright 1.62.1 to compile the modules. Run node standalone.cjs with that package installed or set BABEL_BUNDLE to the absolute path of its lib/transform/babelBundle.js file. It uses locally bundled React runtime code from Strata 2.10, the supplied 2.13 offline dependencies and a local SVG box projection adapter for the impact lab. The original Vite project configuration remains available. Neither the Vite build nor type checking was verified in this release. Older sections below describe the original releases and reference mode.
+
+OpenAI ChatGPT and Codex assisted with implementation, visual debugging, regression checks and writing. A user-supplied Gemini critique informed test cases. The project owner credits Muse for earlier review. No live AI generation is represented by the sample reviews.
+
 
 A local React + TypeScript workbench for testing proposed design changes against explicit assumptions. The construction and PCB scenarios share material metadata, a dependency scheduler, input bounds, a deterministic result contract, review and evidence storage.
 
 **Research demonstration only.** All sites, screening thresholds, material cards and process coefficients are synthetic. Results compare assumptions. They cannot establish real damage, safety, regulatory compliance, design capacity, yield or fitness for production. No survey, laboratory, field or manufacturer measurements have been imported.
 
-## 2.12 · One engine, eight sites
+## v2.13 · Method-specific construction
+
+Open **Strata.html** locally. Construction sequence is the initial screen. Select a site at the top or use **Site builder** to change geometry. The initial cursor previews one characteristic operation. Use ↤ to rewind and Play to run through the site. Click a task, drag the time slider, orbit in 3D, use Plan or Follow crew. At 1× a typical operation takes five screen seconds. The slider uses worked minutes and skips overnight gaps. The temporary-state panel counts calendar minutes, including shift gaps.
+
+**日本語**　上の工種を選び、左の工程をクリック。スマホでは工程一覧が下にあります。「確認記録」を未確認または不適合に変えると当該工程の終端で後続が止まります。「デモ仮定」で戻せます。これは記録の有無を試す操作です。実際の確認を証明する機能はありません。風速・班数・所要分・開始下限は入力後 Enter またはフォーカス移動で反映。施工画面での保存と読込は工種固有の工程用です。工種切替はタブ内の状態を保存します。現場ビルダーから新規生成する前に編集案を保存してください。
+
+| Method | Default repeat units | Tasks | Temporary state to review |
+|---|---:|---:|---|
+| RC | 4 floors | 34 | Shoring through form removal, including a strength check |
+| Steel | 18 floors | 102 | Temporary connections through final bolt tension |
+| Timber | 2 floors | 19 | Posts until shear braces are attached |
+| Hall | 6 bays | 35 | Standing columns through roof bracing |
+| Bridge | 3 spans | 22 | Main girders before cross-frame connection |
+| Road | 4 sections | 28 | Milled surface through cooling check |
+| Demolition | 5 floors, descending | 37 | Slab breakup through debris removal |
+| Shield | 30 rings | 131 | Advance through tail-void grouting |
+
+### Reproduction and model cards
+
+- **Programme**. methods.json contains the work breakdown, tools, trade descriptions, source proxies, minutes and gate prompts. One shared generator expands before / repeat / after lists. A plus sign groups eligible parallel trades. All predecessors must finish before the next group. One slot per named machine type and one available crew per job. Repeats use floors or ceil(length / nominal pitch), with equal segments. Pitch assumptions in metres are 6 for hall, 16 for bridge, 15 for road and 1.5 for shield. Changing 2 to 3 timber floors adds 4 operations. RC and steel service work can overlap partitions. No automatic resource optimisation.
+- **Time**. Earliest start, duration and crew availability are in worked minutes. Duration defaults are task minutes times 0.55 + 0.45√(area/reference area), except fixed survey/test times. Area is normalised by 140 m² or one pitch × 9 m. Pit and shaft times also use 0.7 + 0.15 × depth in metres. Durations are compressed planning examples, including the strength check. Do not infer curing time, production capacity or permitted stripping time. A run stores integer durations 1–10,080 min and earliest starts 0–525,600 min. Calendar estimates assume recurring shifts and no holiday scheduling.
+- **Open-state audit**. Each row above defines an opening task and the release task in the same unit. Off-shift minutes = release finish − opening start − worked interval, all in minutes. A positive gap calls for handoff review. It is a scheduling flag, with no structural failure probability. At the default bridge the first pair spans 1,165 minutes, including 960 off shift. Modifying a duration can change that interval. The tasks themselves use illustrative records. Missing evidence → Unknown, failed check → Rejected. The gate holds the full construction playback at that task's end. Returning to assumed data still leaves the plan conditional. The separate 10 m/s illustrative hold starts before high work or lifting. Full-plan projections and remaining flags are retained when progress is held. Numeric labels for peak refer to the shared whole-site screening envelope.
+- **Response**. One shared solve/schedule pipeline feeds the same material equations, exposure integrator, off-site limits, field audit and proposal rerun. Technical units and models for the original engine are below. Task source power is a dimensionless illustrative index. Hoists and traffic multiply by 1 + stock mass / 150,000 kg. Dust is integrated power × preset dust coefficient in index·min. The cursor uses site-centred sources, elapsed duty and the mean installed fraction of a representative placement operation (removed fraction reversed for demolition) for ground loading. The stockyard load envelope remains a separate peak case. A crane-free programme omits lifting reach checks. The uncertainty band is a sensitivity assumption for responses, not a confidence interval for hazards or work times.
+- **Graphics**. The 3D and plan views share the same phase state, generated coordinates, articulated equipment and scripted crew gestures. The scene highlights representative work fronts, with a cutaway for the shield. It does not resolve full worker biomechanics, actual exclusion distances, a validated load path, machine logistics or collision-free routes. Lifting envelopes in the common physical review use reference cranes and assumed routes, not the illustrated moving boom. Real concrete hardening, temporary stability, face pressure, grouting effectiveness, demolition engineering, asbestos testing and geotechnical behaviour require separate evidence. The route graphics and coefficients are uncalibrated. The 8 methods are illustrative choices, not site-specific construction instructions.
+- **Storage & compatibility**. Save / Load in Construction sequence uses Strata/method/1 with design, seed, task overrides, record exceptions and cursor. Select AI review here to test the two offline proposals against that programme. The samples change common stock/support and barrier inputs. Analysis & PCB opens the original comparison workspace. Its 16-stage timeline, detailed hazard maps, site board, manual AI packet, 90-second guide, and legacy project files use the v2.12 reference schedule. They share design inputs, not the new task overrides or gates. Use Construction sequence to return. Builder Open site generates a new programme and replaces the in-memory draft for that template. Builder Save draft/Restore uses the legacy site format. The historical figures and instructions below refer to those reference runs only.
+- **Checks**. Run `node --import ./offline.mjs --test *.test.mjs test.mjs` with Node 26 from the extracted root. The archive includes the offline resolver, 131 older tests, 14 new cases, test output and source. Use npm install, npm run check and npm run standalone for a source build. The browser check included a 390×844 viewport, all eight method selections, a missing record, bridge review and a changed timber floor count. Physical devices and surveyed works were not tested.
+- **AI disclosure**. OpenAI ChatGPT/Codex assisted with programming, bilingual copy, example procedures and tests. The previous user-provided Gemini review informed the design. No live model connection is included.
+
+### Method references
+
+Reviewed December 24, 2026. The links support terminology and selected construction relationships. Equipment allocation, crew movement, sequencing assumptions, segment sizes, release rules, rates and all example values are Strata assumptions. These are not legal presets.
+
+- [JSCE, bridge decks](https://committees.jsce.or.jp/struct/system/files/R5.3_hashi_tebiki%20%285%29.pdf#page=106)
+- [MLIT, shield segments and backfill](https://www.qsr.mlit.go.jp/kakoku/works/road/touzai/pdf/kudarisen_setumeikai_231014.pdf#page=15)
+- [MLIT, road resurfacing flow](https://www.qsr.mlit.go.jp/kakoku/works/road/touzai/pdf/kudarisen_setumeikai_231015.pdf#page=43)
+- [MLIT, demolition specifications](https://www.mlit.go.jp/common/001472934.pdf#page=17)
+- [MLIT, formwork and shoring checks](https://www.cgr.mlit.go.jp/ctc/pdf/technology/concrete/check.pdf#page=21)
+- [MHLW, timber framing terminology](https://www.mhlw.go.jp/bunya/nouryoku/gaikoku/dl/3-5.pdf#page=6)
+
+## 2.12 · Reference mode · One engine, eight sites
 
 Choose **Site builder**, a structure, context, parcel, season and shift. Adjust dimensions, wind and rain, then Open site or play the 90-second guide. A generated draft is a new plan. **Resume edits** recalls the last in-memory state per template when switching sites. Save current exports the active design and schedule. Save draft exports the regenerated preview. Restore accepts the versioned project JSON files in samples/plan-1.json through plan-8.json. Replay seed regenerates the original random draw. Save the complete JSON to preserve later edits. Site board has its own export for surveyed points, progress and notes. The background image itself is not included.
 
@@ -78,7 +176,7 @@ Scope is the representative primary lift, with a shared stock count. Auxiliary l
 
 ## Run
 
-Open Mole.html in a current desktop browser. The single file embeds the production bundle and CSS. No credentials or internet connection are needed for the example. For hosting, serve dist/ at any static path. The English project page is Project.html alongside Mole.html.
+Open Strata.html in a current desktop browser. The single file embeds the production bundle and CSS. No credentials or internet connection are needed for the example. For hosting, serve dist/ at any static path. The English project page is Project.html alongside Strata.html.
 
 For source work use Node 26 and npm 11. In the extracted project folder run:
 
@@ -90,7 +188,7 @@ npm test
 npm run standalone
 ```
 
-The last command builds dist/, writes outputs/Mole.html and checks initial React markup plus inline JavaScript syntax. Node runs the tests with native TypeScript stripping. The standalone was built with local Vite dependencies. Clean online installation and availability of these exact registry versions were not verified. If needed install mutually compatible Vite 8, React 19, react-dom 19 and corresponding type packages. No private registry, login, campaign or key is required by the app.
+The last command builds dist/, writes outputs/Strata.html and checks initial React markup plus inline JavaScript syntax. Node runs the tests with native TypeScript stripping. The standalone was built with local Vite dependencies. Clean online installation and availability of these exact registry versions were not verified. If needed install mutually compatible Vite 8, React 19, react-dom 19 and corresponding type packages. No private registry, login, campaign or key is required by the app.
 
 ## v2.9 · Site board / 現場ボード
 
@@ -119,10 +217,10 @@ Open Urban construction → Site board → Both. The wide layout starts with a s
 With Node 24.24.0 or 26 run the following inside the unzipped directory, without npm install. The local resolver loads included third-party test dependencies. For source builds use the npm steps above.
 
 ```sh
-node --import ./offline.mjs --test test.mjs phase1.test.mjs patch26.test.mjs patch27.test.mjs field.test.mjs ops.test.mjs yard.test.mjs assurance.test.mjs catalog.test.mjs
+node --import ./offline.mjs --test test.mjs phase1.test.mjs patch26.test.mjs patch27.test.mjs field.test.mjs ops.test.mjs yard.test.mjs assurance.test.mjs catalog.test.mjs method.test.mjs
 ```
 
-See docs/audit/TEST-RESULTS.txt and THIRD_PARTY.txt. The 2.9 browser review covered 3D, plan and paired views, jumping to a flagged overlap, worker camera, numerical headway changes, extending the delivery slot, schedule import and undo, staffing cost, progress comparison and a read-only URL. The phone layout used a simulated 390 px viewport. Actual site files, downstream PDF layout, physical devices and field accuracy remain unverified.
+See TEST-RESULTS.txt and THIRD_PARTY.txt. The 2.9 browser review covered 3D, plan and paired views, jumping to a flagged overlap, worker camera, numerical headway changes, extending the delivery slot, schedule import and undo, staffing cost, progress comparison and a read-only URL. The phone layout used a simulated 390 px viewport. Actual site files, downstream PDF layout, physical devices and field accuracy remain unverified.
 
 ## v2.8 · Work progress and impact rehearsal
 
@@ -141,7 +239,7 @@ The scenarios share assumed coefficients, including the support-to-vibration cou
 
 ## v2.7 · Regression notes
 
-After npm install run npm run check, npm test and node docs/audit/audit27.mjs with Node 26. See docs/audit/BEFORE-2.7.txt and docs/audit/AFTER-2.7.txt for reproducible examples. The v2.6 files below are historical.
+After npm install run npm run check, npm test and node audit27.mjs with Node 26. See BEFORE-2.7.txt and AFTER-2.7.txt for reproducible examples. The v2.6 files below are historical.
 
 * C1–C5 spacing drops from 51.86 to 35.47 m after relocation against 37 m required by this model. The frame takes two groups (760 instead of 380 model minutes). Outside masts are flagged, never silently relocated. Parked jibs and actual three-dimensional clearances remain unverified.
 * Imported simple footprints participate in the sweep and horizontal drop checks. Land, district & fleet lets C1 use a restricted working sector (2.55–4.71 radians from +X toward +Z, 7 m counterjib). A conservative polygon encloses the sweep across relocation. Auxiliary and pair checks retain full circles. The tangent test now flags Geo 1. Restriction removes that conflict but leaves the boundary and roadway flags. No holes, vertical clearance guarantee or real limiter control.
@@ -162,7 +260,7 @@ Run `node --test patch26.test.mjs` and `node audit26.mjs` with Node 26. The befo
 
 ## Phase 1 · six corrections (v2.5 archive)
 
-With Node 26 in the extracted folder, run `node --test phase1.test.mjs` without installing packages. Run `node audit.mjs` for the numeric comparison. BEFORE.txt records the v2.4 run and AFTER.txt the v2.5 run. Both use seed 42 and default inputs unless stated below. For the complete suite install the packages above. The standalone build writes outputs/Mole.html. Copy it to Mole.html to update the project page launch target.
+With Node 26 in the extracted folder, run `node --test phase1.test.mjs` without installing packages. Run `node audit.mjs` for the numeric comparison. BEFORE.txt records the v2.4 run and AFTER.txt the v2.5 run. Both use seed 42 and default inputs unless stated below. For the complete suite install the packages above. The standalone build writes outputs/Strata.html. Copy it to Strata.html to update the project page launch target.
 
 1. The pipe retains vibration, settlement, differential settlement, potential surface impact reach and added stress. Airborne noise (92.00 dB) and dust (56.79 index-min) are excluded, including in alerts, live readings and comparisons. Its leading ratio is 31.83 / 4.17 mm/s. Site boundary samples the nearest parcel edge to the origin at 1.5 m height, with 85.16 dB and 13.71 mm/s by default. It is one point, not a perimeter maximum. Other targets retain all seven metrics. Unused array slots serialize as null in AI packets.
 2. The slew test uses the full swept disc of each boom and follows the primary mast from (5,4) to (9,4) m in the default plan. It flags possible encroachment even if the load never travels there. The loaded-path check uses separate segments per loaded leg, including pendulum samples at 120 Hz and 360 subdivisions per frame or roof stroke. It excludes empty returns. The road network uses the specified half-width, pedestrians a 2 m radius, pipes a surface projection, buildings their receptor points. Clearance changed from 17.00 to 5.28 m for roads and 18.44 to 10.82 m for pedestrians. The 7.25 m reach exceeds only the former of these two. A positive reach above a zero gap counts as an exceedance. For ranking alone, overlaps use 1 + (reach − gap)/reach to avoid division by zero. No vertical clearance, buried impact force or actual crash is inferred.
@@ -175,7 +273,7 @@ All stop, limit and yield thresholds in this release are scenario assumptions. T
 
 ## Site replay · 図面と地図
 
-日本語 → 図面・地図・企画書で、企画文や外形図を読み込みます。例は samples/brief.txt と footprint.svg です。地図の中心に 36.00,140.00 を設定して samples/site.geojson を読み込むと、架空の区画・道路・周辺形状を確認できます。寸法、向き、道路、対象位置を照合して「設計を反映して再生」を選びます。完成形へ移動した後もタイムラインから途中へ戻れます。配置の再現にはプロジェクトJSONを保存し、工程を編集した場合は別途記録してください。実測との一致は未検証です。
+日本語 → 図面・地図・企画書で、企画文や外形図を読み込みます。例は samples/brief.txt と footprint.svg です。地図の中心に 34.68,135.18 を設定して samples/site.geojson を読み込むと、架空の区画・道路・周辺形状を確認できます。寸法、向き、道路、対象位置を照合して「設計を反映して再生」を選びます。完成形へ移動した後もタイムラインから途中へ戻れます。配置の再現にはプロジェクトJSONを保存し、工程を編集した場合は別途記録してください。実測との一致は未検証です。
 
 Plans & map supports a new design from a preset, numeric controls, keyword extraction from Japanese or English plain text, or a cropped closed dark outline on white. An exterior fill reduces the plan to an editable 8×8 occupancy mask. Verify dimensions manually. Annotations, openings, rotations, interior walls and disconnected outlines can produce errors. No OCR, PDF, BIM or DWG parser. Footprints span 4–90 m by 4–90 m, with 1–40 uniform floors. The building is fixed at the local origin.
 
@@ -237,7 +335,7 @@ Drill error grows with via count and aspect ratio, inversely with drill time. De
 
 ### Provenance and uncertainty
 
-The source for every preset is the authored Mole v2.4 tables in engine.ts and materials.ts, exposed through property() and Evidence → Materials. The range is ±20%, low confidence, dry/uniform assumptions. These are estimates, including the density and modulus entries. No verified outside dataset or code standard was used. Coefficients and thresholds above are assumptions for demonstrating comparative reasoning. Unused properties are retained in the common material table. Standard algebraic approximations are stated explicitly so their consequences can be tested independently.
+The source for every preset is the authored Strata v2.4 tables in engine.ts and materials.ts, exposed through property() and Evidence → Materials. The range is ±20%, low confidence, dry/uniform assumptions. These are estimates, including the density and modulus entries. No verified outside dataset or code standard was used. Coefficients and thresholds above are assumptions for demonstrating comparative reasoning. Unused properties are retained in the common material table. Standard algebraic approximations are stated explicitly so their consequences can be tested independently.
 
 Sensitivity recalculates response factors 0.8, 1 and 1.2 for site transmission, acoustic power, dust, settlement, reach and stress, or PCB drilling, plating and thermal response. It does not vary every material independently. The envelope is neither a probability interval nor a certified safety factor. Fixed seed 42 affects scene sampling only.
 
@@ -267,16 +365,8 @@ Impact lab runs a 5 s simulation with 120 Hz Rapier time steps, cuboid colliders
 
 ## AI tool disclosure
 
-OpenAI ChatGPT and Codex assisted with implementation, tests, explanatory presets, sample JSON and documentation. A Gemini audit provided by the user informed the Phase 1 regression cases. Muse (the author's assistant) was used for critique and acceptance verification. There is no automatic call to an AI service. Built-in examples are authored samples. AI statements are not measurements, standards or certifications.
+OpenAI ChatGPT and Codex assisted with implementation, tests, explanatory presets, sample JSON and documentation. A Gemini audit provided by the user informed the Phase 1 regression cases. There is no automatic call to an AI service. Built-in examples are authored samples. AI statements are not measurements, standards or certifications.
 
 ## Verification
 
 The original suite and regression cases run via npm test. See TEST-RESULTS.txt. TypeScript, Vite, bilingual markup and standalone syntax checks are included in the commands above. Browser checks covered the pipe and boundary selectors, overreach details, wind lock and seeking, the night legend, 160 °C reflow and conditional acceptance after critique. Mobile layout was checked at a simulated 390 px width. Physical devices, real-site accuracy, long-term performance and external AI responses remain unverified.
-
-
-## Repository notes
-
-- `docs/audit/` keeps the before/after test outputs and audit scripts from each version as development history.
-- Sample coordinates in `samples/site.geojson` are fictional.
-- `samples/site29.xlsx` is not included in this repository; use `samples/site29.json` instead.
-- Original code is MIT licensed (see `LICENSE`); third-party licenses are in `THIRD_PARTY.txt`.

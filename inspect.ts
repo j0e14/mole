@@ -4,7 +4,7 @@ import type {Result} from './engine.ts'
 export function explain(r:Result,i:number,j:number,ja:boolean){
  const {x,physical:q}=r
  let u=(n:number)=>Number(n.toPrecision(3))
- const estimated=ja?'出典区分：Mole v2 の説明用推定値。実測・規格値ではありません。':'Source: Mole v2 illustrative estimates. No measurement or standard.'
+ const estimated=ja?'出典区分：Strata v2 の説明用推定値。実測・規格値ではありません。':'Source: Strata v2 illustrative estimates. No measurement or standard.'
  if(r.b){
  const formula=['etch / trace','variation × fill / 100','drill + smear + εz H / bore','variation × 35 / foil','σ / E_mean × L² / H × balance / 800 × (1 + m) × t','(σ / allow + 25 εz Cu) / adhesion','joint / coverage','drill / hole']
  let data=[

@@ -107,6 +107,6 @@ export function Studio({x,jp,apply,save,image,schedule}:{schedule:Plan,x:Design,
  </svg>
  <div className="row">{num('roadWidth',t('Road width','道幅'))}<button disabled={!kinds.includes(mode as Kind)} onClick={()=>change(put(d,mode as Kind,[]))}>{t('Clear layer','選択層を消去')}</button></div>
  </div></div>
- <div className="studioFoot"><span role="status">{valid?msg:t('Check boundaries and paths','輪郭と頂点数を確認')}</span><button onClick={()=>save(projectData({...d,mapSpan:span,mapRatio:ratio},plan),'Mole-site')}>JSON ↓</button><button className="blue" disabled={!valid} onClick={()=>apply({...d,mapSpan:span,mapRatio:ratio},sources.join(' · '),img,plan)}>{t('Build and play','設計を反映して再生')}</button></div>
+ <div className="studioFoot"><span role="status">{valid?msg:t('Check boundaries and paths','輪郭と頂点数を確認')}</span><button onClick={()=>save(projectData({...d,mapSpan:span,mapRatio:ratio},plan),'Strata-site')}>JSON ↓</button><button className="blue" disabled={!valid} onClick={()=>apply({...d,mapSpan:span,mapRatio:ratio},sources.join(' · '),img,plan)}>{t('Build and play','設計を反映して再生')}</button></div>
  </div>
 }

@@ -1,3 +1,4 @@
+import {deliveryProgress,methodJobs,methodHistory,gates,type Run} from './method.ts'
 import {liftPlan,yardIssues,yard,travelSeconds} from './yard.ts'
 import {activity,elapsed,running,dustAt,profile,exposureStats} from './sources.ts'
 export {activity,elapsed,running} from './sources.ts'
@@ -46,7 +47,7 @@ for(const id of stockIDs.slice(4)){
  const m=materials[id]
  names.push(m.en);mats.push([m.rho,m.E,m.strength,m.mu,m.bounce,.9,1,m.alpha,m.damping])
 }
-export function property(i:number,j:number){let value=mats[i][j];return {value,unit:['kg/m³','MPa','MPa','1','1','1','1','ppm/K','1'][j],range:[value*.8,value*1.2],type:'Estimated',source:'Mole v2 illustrative preset',condition:i<8||i>=10?'Dry, uniform • static reference':'Uniform laminate',confidence:'Low'}}
+export function property(i:number,j:number){let value=mats[i][j];return {value,unit:['kg/m³','MPa','MPa','1','1','1','1','ppm/K','1'][j],range:[value*.8,value*1.2],type:'Estimated',source:'Strata v2 illustrative preset',condition:i<8||i>=10?'Dry, uniform • static reference':'Uniform laminate',confidence:'Low'}}
 export const site=['Delivery','Unloading','Stacking','Pile driving','Crane transfer','Removal','Excavation','Footings','Slab','Frame','Roof','Facade','Services','Fit-out','Landscaping','Handover']
 export const pcb=['Selection','Lamination','Drilling','Desmear','Electroless Cu','Electroplating','Etching','Solder mask','Finish','Assembly','Reflow','Inspection']
 for(const [key,title,v] of [['yardX','Stock X',-4],['yardZ','Stock Z',3],['yardW','Stock width',6],['yardD','Stock depth',4]] as const){
@@ -60,7 +61,7 @@ export const g=9.81
 export const sound=(db:number,r:number,n=1)=>db-20*Math.log10(Math.max(1,r))+10*Math.log10(Math.max(.000001,n))
 export function beam(F:number,L:number,w:number,h:number,E:number){return {stress:1.5*F*L/(w*h*h)/1e6,deflection:F*L**3/(4*E*1e6*w*h**3)*1000}}
 export const thermal=(dt:number,L:number)=>({expansion:L*mats[8][7]*dt/1e6,strain:(mats[9][7]-mats[8][7])*dt/1e6})
-export type Plan={order:number[],start:number[],duration:number[]}
+export type Plan={order:number[],start:number[],duration:number[],method?:number,records?:Record<string,'missing'|'failed'>}
 export function plan(b=false){let duration=b?[5,12,10,6,9,18,12,8,5,10,4,6]:[16,18,22,48,32,12,10,12,8,28,7,14,12,15,6,5];return {order:b?duration.map((_,i)=>i):[0,1,2,3,4,6,7,8,9,10,11,12,13,5,14,15],start:duration.map(()=>0),duration}}
 export const deps=(b:boolean)=>b?[[],[0],[1],[2],[3],[4],[5],[6],[6],[7,8],[9],[10]]:[[],[0],[1],[0],[2],[13],[3,4],[6],[7],[8],[9],[10],[9],[11,12],[5],[14]]
 export function check(p:Plan,b:boolean){
@@ -78,6 +79,10 @@ function advance<T>(order:number[],jobs:any[],initial:T,step:(state:T,i:number,r
  })
 }
 export function schedule(x:Design,p:Plan,b:boolean,mass:number,slip=-1){
+if(!b&&p.method!==undefined){
+ const jobs=methodJobs(x,p as Run,mass)
+ return {jobs,total:Math.max(...jobs.map(j=>j.end)),wait:jobs.reduce((a,j)=>a+j.wait,0),...exposureStats(jobs),dose:jobs.reduce((a,j)=>a+j.dust,0)}
+}
 check(p,b)
 const team=b?null:fleet(x)
 let jobs:any[]=[],lanes=Array(b?1:x.crews).fill(0),loads=b?Math.ceil(x.qty/x.crews):1
@@ -142,7 +147,7 @@ export const metrics=['Vibration','Noise','Dust exposure','Settlement','Differen
 export const units=['mm/s','dB','idx·min','mm','mm','m','kPa']
 export const causes=['Hammer + concurrent tools → ground transmission → velocity','Source power → distance + screening → level','Work duration → wind transport → cumulative dose','Weight / footprint → soil compression','Ground gradient → unequal movement','Release speed + wind → flight + rebound','Contact pressure → depth attenuation']
 export const fixes=['Stagger hammer work','Raise barrier','Screen or reduce overlap','Spread load','Stiffen subgrade','Lower lift height','Increase contact area']
-export function solve(raw:Design,p=plan('temp' in raw),f=1,seed=42){
+export function solve(raw:Design,p:Plan=plan('temp' in raw),f=1,seed=42){
 let b='temp' in raw,x=defaults(b)
 for(let [k,[,,v,min,max,s]] of Object.entries(spec(b)))x[k]=Number.isFinite(raw[k])?Math.min(max,Math.max(min,s===1?Math.round(raw[k]):raw[k])):v
 if(!b)for(let [k,v] of Object.entries(raw))if(meshKey(k,v))x[k]=v
@@ -159,6 +164,7 @@ let history:{id:number,at:number,state:Record<string,number>}[]=[]
 let rows:number[][]=[],limits:number[][]=[],labels=metrics,u=units,paths=causes,tips=fixes,physical:any={}
 if(!b){
 const land=bounds(x),team=fleet(x)
+const hoist=!p.method||s.jobs.some(j=>j.lift)
 derived['Site area']=[land.area,'m²']
 derived['Crane conflicts']=[team.conflicts,'pairs']
 derived['Hoist waves']=[team.waves.length,'cycles']
@@ -176,7 +182,7 @@ const inertia=stack*(W**2+(2*cg)**2)/3,alpha=Math.max(0,turn-restore)/inertia
 const span=Math.min(L,x.span||L/Math.sqrt(1+area/24)),cross=[2,7,8].includes(x.material)?500:E
 const indentation=stack*g*H/(Math.min(area/Math.ceil(qty/n),W*L)*cross*1000)
 const beamLoad=beam(stack*g,span,W,H,E),stress=beamLoad.stress/2,deflection=beamLoad.deflection*5/8
-const wetBearing=1/(1+.015*x.rain),use=100*Math.max(stress/allow,pressure/(ground[2]*1000*wetBearing),payload/8000),fall=Math.sqrt(2*g*drop)
+const wetBearing=1/(1+.015*x.rain),use=100*Math.max(stress/allow,pressure/(ground[2]*1000*wetBearing),hoist?payload/8000:0),fall=Math.sqrt(2*g*drop)
 const flight=fall/g
 function reachFor(v:number){
  const impact=v+liftWind/payload*flight
@@ -188,7 +194,7 @@ const wet=x.soil===1?x.saturation/100*Math.min(1,s.exposure/500):0
 const groundFactor=1+consolidation+wet
 const settle=groundFactor*pressure*Math.sqrt(area)/ground[1]*f*(1+x.rain*.015)*(x.pad===3?.72:1)
 const frame=derived['Frame pressure'][0],radius=Math.max(1,Math.sqrt(floorArea(x))),frameSink=groundFactor*frame*radius/ground[1]*f*(1+x.rain*.015)
-history=advance(p.order,s.jobs,{frame:0,dose:0,stock:0},(previous,i)=>({
+history=p.method?methodHistory(s.jobs):advance(p.order,s.jobs,{frame:0,dose:0,stock:0},(previous,i)=>({
  frame:previous.frame+(({7:.05,8:.10,9:.85} as Record<number,number>)[i]||0),
  dose:previous.dose+s.jobs[i].dust,stock:i===1?mass:i===4?0:previous.stock
 }),plan().duration)
@@ -198,10 +204,11 @@ Object.assign(derived,{'Period':[2*Math.PI*Math.sqrt(x.rope/g),'s'],'Peak sway':
 const route=liftPlan(x)
 physical={...yard(x),route,yardFlags:yardIssues(x,route),team,land,groundFactor,soilE:ground[1],soilT:ground[5],edges,frame,frameSink,radius,factor:f,alpha,stack,stat,friction,liftWind,indentation,wave:[120,220,360,480][x.soil],damping:mats[material][8],vul,trans,beamRatio:stress/allow,wetBearing,bearing:pressure/(ground[2]*1000*wetBearing),pressure,cg,ratio,use,reach,settle,amp,shield,wind,mu,e,fall,payload}
 Object.assign(derived,{'Contact pressure':[pressure,'kPa'],'Center of mass':[cg,'m'],'Tip margin':[(1-ratio)*100,'%'],'Load utilization':[use,'%'],'Capacity factor':[100/use,'×'],'Momentum':[payload*speed,'kg·m/s'],'Kinetic energy':[payload*speed**2/2,'J'],'Drop energy':[payload*g*drop,'J'],'Impact speed':[fall,'m/s'],'Impact impulse':[payload*fall*(1+e),'N·s'],'Friction limit':[friction,'N'],'Braking distance':[speed**2/(2*g*mu),'m'],'Slide ratio':[wind/friction,'×'],'Wind force':[wind,'N'],'Overturn':[turn,'N·m'],'Restoring':[restore,'N·m'],'Tip utilization':[ratio*100,'%'],'Beam stress':[stress,'MPa'],'Strain':[stress/E,'1'],'Deflection':[deflection,'mm'],'Lower load':[bottom,'N'],'Fatigue proxy':[Math.ceil(qty/x.batch)*(stress/allow)**3,'idx'],'Spread at 1 m':[weight/(Math.sqrt(area)+1)**2/1000,'kPa'],'Impact force':[payload*fall*(1+e)/.08,'N'],'Elastic shortening':[bottom*H/(W*L*E*1000),'mm'],'Load integral':[weight*s.total,'N·min'],'Source settlement':[settle,'mm'],'Peak power':[s.peak,'idx'],'Emissions':[s.dose,'idx·min'],'Overlap exposure':[s.exposure,'idx²·min'],'Congestion':[(x.crews-1)*4,'%']})
-physical.template=tpl
+physical.template=tpl;physical.hoist=hoist
 physical.pit=excavation(x)
 Object.assign(physical,screens(x,physical))
-physical.use=Math.max(use,...physical.cycles.map((c:any)=>100*payload/c.cap))
+if(!hoist)physical.audit=physical.audit.filter((c:any)=>!c.id.includes('load chart'))
+physical.use=hoist?Math.max(use,...physical.cycles.map((c:any)=>100*payload/c.cap)):use
 derived['Load utilization'][0]=physical.use
 derived['Capacity factor'][0]=100/physical.use
 derived['Excavation sink']=[physical.pit.peak*f,'mm']
@@ -222,8 +229,8 @@ derived['Unload travel']=[route.legs[0].length,'m']
 derived['Transfer travel']=[route.legs[1].length,'m']
 const geometry=corridor(x,physical,positions(x.distance,x))
 physical.checks=geometry.checks
-physical.overreach=geometry.flags
-physical.buildings=geometry.buildings
+physical.overreach=hoist?geometry.flags:[]
+physical.buildings=hoist?geometry.buildings:[]
 Object.defineProperty(physical,'legs',{value:geometry.paths})
 Object.defineProperty(physical,'trajectory',{value:geometry.path})
 positions(x.distance,x).forEach(([a,z],i)=>{
@@ -235,9 +242,9 @@ const peak=start.map((v,j)=>Math.max(v,finish[j],beforeStrip[j]))
 rows.push([amp*response*55/r**1.12,sound(101,r,s.peak*screen.sound*f*Math.exp(down*x.wind/40)),s.dose*screen.dust*f*Math.exp(down*x.wind/12-x.rain*.07)/(1+r/6)**2,peak[0],peak[1],geometry.checks[i].reach,peak[2]])
 limits.push([5/k,noiseLimit(x,i),16/k,8/k,3/k,geometry.checks[i].gap,80/k].map((v,j)=>j===0?v*vulnerability(x,i)/(i===0?mats[2][6]:i===1?mats[1][6]:1):v))
 // Preserve metric IDs across targets. Missing channels have no estimates or limits.
-for(const j of all)if(!channels[i].includes(j)){delete rows[i][j];delete limits[i][j]}
+for(const j of all)if(!channels[i].includes(j)||!hoist&&j===5){delete rows[i][j];delete limits[i][j]}
 })
-const pipe=response(x.pipeType?22:11,rows[3][6],20,0,0),road=response(16,rows[2][6],x.roadTemp,s.jobs[0].dur*60,x.rain)
+const pipe=response(x.pipeType?22:11,rows[3][6],20,0,0),road=response(16,rows[2][6],x.roadTemp,(p.method?s.jobs.filter(j=>j.traffic).reduce((a,j)=>a+j.dur,0):s.jobs[0].dur)*60,x.rain)
 derived['Pipe ovality']=[pipe.ring*100,'%']
 derived['Road strain']=[road.strain*100,'%']
 derived['Clay consolidation']=[consolidation*frameSink/groundFactor,'mm']
@@ -277,18 +284,20 @@ rows=[risk];limits=[[.25,.22,.24,.3,1,.65,.5,.5]]
 Object.assign(derived,{'Panel area':[L*W*qty,'mm²'],'Expansion':[expansion,'mm'],'Mismatch':[strain,'1'],'Thermal stress':[stress,'MPa'],'Load utilization':[100*stress/allow,'%'],'Capacity factor':[allow/stress,'×'],'Copper spread':[variation*x.foil,'µm'],'Trace resistance':[.017*L/(width*x.foil),'Ω'],'Expected yield':[unmelted?0:100*Math.exp(-risk.reduce((a,v,i)=>a+v/limits[0][i],0)*.015),'%']})
 physical={allow,unmelted,meanE,hotE,zStrain,cu,warp,drill,smear,coverage,variation,etch,stress,adhesion,joint,width,use:100*stress/allow}
 }
-const people=b?2+Math.ceil(x.crews/6):2+3*x.crews+2*(x.cranes-1)
-const cost=b?Math.round(50*x.qty+people*s.total*3):Math.round(people*s.total*42+(x.cranes-1)*s.total*75+s.total*110+x.pad*850+x.liner*2200+x.area*900+(x.wall?x.height*x.wall*3600:0))
-const co2=b?s.dose*.003+x.qty*.05:s.dose*.12+(x.cranes-1)*s.total*.045+s.total*.04+x.pad*.75+x.liner*1.5+x.area*.8+(x.wall?x.height*x.wall*1.5:0)
+const extraCranes=!b&&physical.hoist?x.cranes-1:0
+const people=b?2+Math.ceil(x.crews/6):2+3*x.crews+2*extraCranes
+const cost=b?Math.round(50*x.qty+people*s.total*3):Math.round(people*s.total*42+extraCranes*s.total*75+s.total*110+x.pad*850+x.liner*2200+x.area*900+(x.wall?x.height*x.wall*3600:0))
+const co2=b?s.dose*.003+x.qty*.05:s.dose*.12+extraCranes*s.total*.045+s.total*.04+x.pad*.75+x.liner*1.5+x.area*.8+(x.wall?x.height*x.wall*1.5:0)
 Object.assign(derived,{'Budget estimate':[cost,'JPY'],'Staff':[people,'people'],'Emissions estimate':[co2,'kg CO₂e']})
 let failures=rows.flatMap((r,i)=>r.flatMap((v,j)=>v>limits[i][j]?[(b?'Panel':targets[i])+' / '+labels[j]]:[]))
 if(!b){
  Object.assign(physical,fieldAudit(x,physical,s.jobs,rows,limits,s.peak))
+ if(p.method)gates(physical,s.jobs)
  if(outside.length)physical.unknown.push('Missing or out of range · '+outside.join(', '))
  if(tpl?.rules.includes('survey')&&!x.surveyed)physical.unknown.push('Survey missing')
  if(tpl&&(x.environment===3||tpl.rules.includes('runoff'))&&!x.intercept)physical.audit.push({id:'River review',input:'Runoff',formula:'containment record',value:1,limit:0,delta:1,unit:'count'})
  if(tpl?.rules.includes('groundwater'))physical.audit.push({id:'Groundwater review',input:'No hydraulic model',formula:'review needed',value:1,limit:0,delta:1,unit:'count'})
- const issues=[...physical.hard,...physical.unknown,...areaIssues(x),...physical.yardFlags]
+ const issues=[...physical.hard,...physical.unknown,...areaIssues(x).filter(k=>physical.hoist||k.includes("footprint")),...physical.yardFlags]
  physical.mastOutside=issues.includes('Moved mast outside site')
  failures.push(...issues,...physical.audit.filter((c:any)=>c.delta>1e-7).map((c:any)=>c.id))
 }
@@ -299,12 +308,18 @@ if(!b){
 }
 // Constant wind: retain the planned forecast, cap actual progress.
 const exposed=[1,4,5,9,10,11,12,13]
-const stopAt=!b&&x.wind>=10?Math.min(...s.jobs.filter(j=>exposed.includes(j.i)).map(j=>j.start)):null
+const stopAt=!b&&x.wind>=10&&(!p.method||s.jobs.some(j=>j.wind))?Math.min(...s.jobs.filter(j=>(p.method?j.wind:exposed.includes(j.i))).map(j=>j.start)):null
+const holdAt=p.method?Math.min(...s.jobs.filter(j=>j.record!=='assumed').map(j=>j.end)):Infinity
+if(holdAt<Infinity){
+ history=history.filter(step=>step.at<=holdAt)
+ failures.push('Hold point')
+ for(const j of s.jobs)j.stopAt=Math.min(holdAt,stopAt??Infinity)
+}
 if(stopAt!==null){
  history=history.filter(step=>step.at<=stopAt)
  failures.push('Strong wind stop')
  if(x.wind>30)failures.push('Secure equipment and prevent overturning')
- for(const j of s.jobs){j.stopAt=stopAt;j.windStop=exposed.includes(j.i)}
+ for(const j of s.jobs){j.stopAt=Math.min(holdAt,stopAt);j.windStop=(p.method?j.wind:exposed.includes(j.i))}
 }
 if(physical.use>100)failures.push('Load utilization > 100%')
 if(physical.ratio>1)failures.push('Overturning moment')
@@ -324,6 +339,14 @@ if(r.b)return r.rows[0].map((v,j)=>{
 })
 const d=Math.hypot(...positions(r.x.distance,r.x)[i]),lag=t-d/r.physical.wave/60,h=r.jobs[3]
 const soundPower=activity(r.jobs,t-d/343/60)/r.peak
+if(r.physical.handoffs){
+ const excavation=r.jobs.find(j=>['pit','shaft','break','mill'].includes(j.key))
+ const pit=excavation?elapsed(excavation,t)/excavation.dur:0
+ const [a,z]=positions(r.x.distance,r.x)[i]
+ const frame=deliveryProgress(r,t),ground=groundAt(r.physical,a,z,0,0,frame,pit)
+ const row=r.rows[i],power=activity(r.jobs,lag)/r.peak
+ return [row[0]*power,soundPower&&1 in row?row[1]+10*Math.log10(soundPower):null,2 in row?row[2]*dustAt(r.jobs,t)/r.dose:null,ground[0],ground[1],r.jobs.some(j=>j.lift&&running(j,t))?row[5]:null,ground[2]].map((v,k)=>k in row?v:null)
+}
 const pulse=running(h,lag)?h.power*.84*(1-Math.exp(-(elapsed(h,lag)/3%1)*4)):0
 const power=(activity(r.jobs,lag)-pulse)/r.peak,load=stock(r,t)
 const dose=dustAt(r.jobs,t)
@@ -350,7 +373,7 @@ export const capMultipliers=[1.6,1.65,1.25,1.25]
 export function worst(r:Result){
  return r.rows.flatMap((row,i)=>row.map((value,j)=>({i,j,value,limit:r.limits[i][j],ratio:!r.b&&j===1?10**((value-r.limits[i][j])/20):!r.b&&j===5?reachRatio(value,r.limits[i][j]):value/r.limits[i][j]}))).sort((a,b)=>b.ratio-a.ratio)[0]
 }
-export function frameProgress(r:Result,t:number){let last=0,progress=0
+export function frameProgress(r:Result,t:number){if(r.physical.handoffs)return deliveryProgress(r,t);let last=0,progress=0
  for(const {state,id} of r.history){
  if(state.frame!==last)progress+=(state.frame-last)*phase(r,id,t)
  last=state.frame

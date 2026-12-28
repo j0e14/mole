@@ -74,8 +74,9 @@ export function fieldAudit(x:Design,q:any,jobs:any[],rows:number[][],limits:numb
   if(block&&value>limit+1e-7)hard.push(id)
  }
  if(x.basis)unknown.push(x.basis===1?'Missing source':'Conflicting inputs')
+ if(q.hoist!==false){
  const span=x.L*x.pick/200,angle=x.sling*Math.PI/180
- const need=Math.max(q.team.width,...q.team.groups.map((a:any)=>a.length))
+ const need=q.handoffs||jobs[0]?.key?1:Math.max(q.team.width,...q.team.groups.map((a:any)=>a.length))
  const available=Math.max(0,x.riggers-x.absence)
  push('Riggers',x.riggers+' − '+x.absence,'parallel lifts ≤ available',need,available,'people',true)
  push('Signallers',String(x.signals),'one per lift',need,x.signals,'people',true)
@@ -88,6 +89,7 @@ export function fieldAudit(x:Design,q:any,jobs:any[],rows:number[][],limits:numb
  if(x.L>6&&!x.tag)push('Untagged load',x.L+' m','wind, length > 6 m',x.wind,5,'m/s')
  push('Extension',x.outrigger+'%','full chart requires 100%',100,x.outrigger,'%',true)
  push('Bearing',x.plate+' m² · '+x.rain+' mm/h','0.6 (200 kN + mg) / A',(200+q.payload*.00981)*.6/x.plate,x.bearingLimit*q.wetBearing,'kPa',true)
+ }
  if(x.dig){
   const band=x.trialPit?.1:.6
   push('Pipe uncertainty','±'+band+' m','required gap + location error',x.gapMin+band,q.pit.gap,'m')
@@ -109,7 +111,7 @@ export function fieldAudit(x:Design,q:any,jobs:any[],rows:number[][],limits:numb
     const full=overlap(0,24)
     const active=x.allowFrom<=x.allowTo?overlap(x.allowFrom,x.allowTo):overlap(0,x.allowTo)+overlap(x.allowFrom,24)
     restricted+=x.restDay===(day+x.weekday)%7+1?full:full-active
-    if([0,5].includes(j.i)&&[x.profileA,x.profileB].includes(1))school+=overlap(x.schoolAM,x.schoolAM+1)+overlap(x.schoolPM,x.schoolPM+1)
+    if((j.traffic??[0,5].includes(j.i))&&[x.profileA,x.profileB].includes(1))school+=overlap(x.schoolAM,x.schoolAM+1)+overlap(x.schoolPM,x.schoolPM+1)
     ;[x.profileA,x.profileB].forEach((id,i)=>{
      if(!windows[id].some(([a,b])=>overlap(a,b)))return
      const fraction=Math.min(1,j.power/peak)

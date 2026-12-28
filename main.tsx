@@ -1,3 +1,5 @@
+import {Execution} from './Execution.tsx'
+import {generate,preset} from './generate.ts'
 import {Builder,Trio} from './Builder.tsx'
 import {frameProgress} from './engine.ts'
 import {recipe,library} from './catalog.ts'
@@ -61,7 +63,7 @@ function Numeric({name,value,min,max,step,update}:{name:string,value:number,min:
  onFocus={e=>e.target.select()} onChange={e=>{e.target.setCustomValidity('');set(e.target.value)}}
  onBlur={e=>{if(draft!==null&&(draft===''||+draft<min||+draft>max)){e.currentTarget.setCustomValidity('Out of range / 範囲外 · '+min+'–'+max);e.currentTarget.reportValidity();e.currentTarget.setCustomValidity('');set(null);return}if(draft!==null)update(+draft);set(null)}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/>
 }
-function View({r,t,layer,target,jp,shot,trial}:{trial?:Pose[],shot?:{id:number,task?:number},jp:boolean,r:Result,t:number,layer:number,target:number}){
+function View({r,t,layer,target,jp,shot,trial,guide}:{guide?:number,trial?:Pose[],shot?:{id:number,task?:number},jp:boolean,r:Result,t:number,layer:number,target:number}){
 const bg=useRef<HTMLCanvasElement>(null),gpu=useRef<CityGPU|undefined>(undefined),[renderer,show]=state('Canvas')
 useEffect(()=>{
  if(!bg.current)return
@@ -71,13 +73,29 @@ useEffect(()=>{
 let ref=useRef<HTMLCanvasElement>(null),[cam,set]=state(home),drag=useRef<any>(null),[pan,P]=state(false)
 useEffect(()=>{if(shot)set({...home(),focus:shot.id,task:shot.task??-1,zoom:[1,2.25,2,2.55,2.3,1.85,2.9,2.65][shot.id],angle:[.57,-.72,.55,.77,.91,.59,.8,.7][shot.id]})},[shot])
 const draw=useRef(()=>{})
-draw.current=()=>{if(ref.current){paint(ref.current,r,t,layer,cam,target,jp,gpu.current,trial);gpu.current?.render()}}
-useEffect(()=>draw.current(),[r,t,layer,cam,target,jp,trial])
+draw.current=()=>{if(ref.current){const u=guide===undefined?0:guide/90,ease=Math.sin(Math.PI*u)**2
+const eye=guide===undefined?cam:{...cam,angle:cam.angle+.28*Math.sin(2*Math.PI*u)*ease,pitch:.48+.09*ease,zoom:cam.zoom*(1+.35*ease+.16*Math.sin(4*Math.PI*u))}
+paint(ref.current,r,t,layer,eye,target,jp,gpu.current,trial);gpu.current?.render()}}
+useEffect(()=>draw.current(),[r,t,layer,cam,target,jp,trial,guide])
 useEffect(()=>{const ob=new ResizeObserver(()=>draw.current());ob.observe(ref.current!);return()=>ob.disconnect()},[])
 function zoom(f:number){set({...cam,zoom:Math.max(.3,Math.min(5,cam.zoom*f))})}
-return <div className="view"><canvas ref={bg} style={{position:"absolute",inset:0,pointerEvents:"none"}}/><canvas ref={ref} style={{position:"relative"}} onContextMenu={e=>e.preventDefault()} onWheel={e=>zoom(Math.exp(-e.deltaY*.001))} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current=[e.clientX,e.clientY,cam,pan||e.shiftKey||e.button===2]}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null} onPointerMove={e=>{if(!drag.current)return;let [x,y,c,d]=drag.current,a=e.clientX-x,b=e.clientY-y;set(d?{...c,x:c.x+a,y:c.y+b}:{...c,angle:c.angle+a*.009,pitch:Math.max(.14,Math.min(.96,c.pitch+b*.004))})}}/>
+return <div className="view"><canvas ref={bg} style={{position:"absolute",inset:0,pointerEvents:"none"}}/><canvas ref={ref} style={{position:"relative"}} onContextMenu={e=>e.preventDefault()} onWheel={e=>zoom(Math.exp(-e.deltaY*.001))} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current=[e.clientX,e.clientY,cam,pan||e.shiftKey||e.button===2]}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null} onPointerLeave={e=>{(e.currentTarget as any).pointer=null;draw.current()}} onPointerMove={e=>{if(!drag.current){(e.currentTarget as any).pointer=[e.nativeEvent.offsetX,e.nativeEvent.offsetY];draw.current();return}let [x,y,c,d]=drag.current,a=e.clientX-x,b=e.clientY-y;set(d?{...c,x:c.x+a,y:c.y+b}:{...c,angle:c.angle+a*.009,pitch:Math.max(.14,Math.min(.96,c.pitch+b*.004))})}}/>
 <div className="tools" title={renderer}>{!r.b&&<button title={jp?'街区全体':'District overview'} onClick={()=>set({...home(),pitch:.69,zoom:.42})}><I n="site"/></button>}{['plus','minus','pan','reset'].map((n,i)=><button key={n} title={jp?['拡大','縮小','平行移動','視点を戻す'][i]:['Zoom in','Zoom out','Pan mode','Reset camera'][i]} className={pan&&i===2?'active':''} onClick={()=>i===3?set(home()):i===2?P(!pan):zoom(i?.83:1.2)}><I n={n}/></button>)}</div></div>}
 function App(){
+const methodsBank=useRef<Record<number,any>>({})
+const [method,setMethod]=state<Design|null>(()=>typeof document==='undefined'||shared!==undefined?null:generate(preset(1)).x)
+function goMethod(site:Design,fresh=false){
+ if(!site.recipe){O('');return}
+ const bank=methodsBank.current
+ if(fresh)delete bank[site.recipe]
+ if(bank[site.recipe]){
+  const saved=bank[site.recipe],attrs=['front','depth','floors','dig']
+  if(attrs.some(k=>site[k]!==saved.x[k]))delete bank[site.recipe]
+  else bank[site.recipe]={...saved,x:site}
+ }
+ P(false);O('');setMethod(site)
+}
+
 const sessions=useRef<Record<number,any>>({})
 const [ops,showOps]=state(false),[lastOps,retain]=state<Pack|null>(null)
 const [mapImage,mapSet]=state('')
@@ -96,7 +114,7 @@ function watch(id:number){setTrial(null);
 let [b,B]=state(false),[jp,J]=state(initialJapanese),[mode,M]=state(0),[custom,U]=state(defaults()),[cp,C]=state(plan()),[ai,A]=state<any>(null),[review,R]=state<any>(null),[t,T]=state(()=>preview(solve(defaults()))),[play,P]=state(()=>shared===undefined&&typeof window!=='undefined'&&!!window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches),[rate,S]=state(1),[target,G]=state(0),[layer,L]=state(0),[modal,O]=state(''),[field,F]=state(-1),[text,V]=state(''),[notice,N]=state(''),[reason,H]=state(''),[large,D]=state(false),[tab,Z]=state(0),[logs,W]=state<any[]>(()=>{try{return JSON.parse(localStorage.strata1||'[]')}catch{return []}})
 useEffect(()=>{
  document.documentElement.lang=jp?'ja':'en'
- document.title=jp?'Mole — 設計シミュレーター':'Mole — Simulation Lab'
+ document.title=jp?'Strata — 設計シミュレーター':'Strata — Simulation Lab'
  try{window.localStorage.setItem('strata.language',jp?'ja':'en')}catch{}
 },[jp])
 const extra:Record<string,string>={...Object.fromEntries(Object.entries(library).map(([k,v])=>[k,v.ja])),Sites:'現場ビルダー','Verification':'検証と前提','Guide':'90秒ガイド','Footpath Z':'歩行動線 Z','Path start':'通路始点','Path end':'通路終点','Physical barrier':'立入防止柵','Rigging':'玉掛け','Trial pit':'試掘','Utility witness booked':'立会い予約','Extension':'張り出し','Pipe axis depth':'管中心深さ','Pipe clearance':'埋設離隔','Required clearance':'必要離隔','Sling angle above horizontal':'水平からの角度','Leg capacity':'1本の許容張力','Tag line':'介錯ロープ','Support bearing':'許容支持力','Pad area per leg':'脚ごとの敷板面積','Qualified riggers':'玉掛け資格者','Signal crew':'合図者','Absent riggers':'資格者欠員','Excavation depth':'掘削深さ','Pit centre X':'掘削中心 X','Pit centre Z':'掘削中心 Z','Shoring factor':'山留め係数','Minimum turn radius':'最小旋回半径','Turning apron':'転回余地','Batch to placement':'練混ぜ〜打設','Adjusted WBGT':'補正後WBGT','Acclimatised':'暑熱順化','Moderate':'中程度','High':'高い','Metabolic rate':'作業強度','Yes':'あり','No':'なし','Shift begins':'始業時刻','First weekday':'開始曜日','Agreement start':'協定開始','Agreement end':'協定終了','No work':'作業不可日','House occupancy':'住宅側の受音者','RC occupancy':'RC側の受音者','Traffic marshal':'誘導員','School AM':'登校開始','School PM':'下校開始','Home':'住宅','School':'学校','Hospital':'病院','Nursery':'保育園','Elder care':'高齢者施設','Missing':'出典なし','Conflicting':'矛盾','Illustrative':'既定の仮定','Cranes':'クレーン','Auxiliary jib':'補助機の半径','Site width':'敷地幅','Site depth':'敷地奥行','Block pitch':'街区間隔','Building density':'建物密度','Neighbour heights':'周辺建物の高さ','roadWidth':'道路幅','Site area':'敷地面積','Crane conflicts':'旋回範囲の重複','Hoist waves':'搬送回数','units':'台','Pipe material':'埋設管材','PVC':'硬質塩ビ','Ductile iron':'ダクタイル鋳鉄','Pipe ovality':'管扁平率','Road temperature':'路面温度','Road strain':'舗装ひずみ','Elapsed days':'経過日数','Clay consolidation':'粘土圧密成分','Bedrock':'岩盤','Wet sand':'飽和砂','Substrate':'基材','Polyimide':'ポリイミド','Moisture':'吸湿率','Solder creep':'はんだクリープ指数','Aluminium':'アルミ','Rope length':'ロープ長','Support':'支持材','Support span • 0 = auto':'支持スパン（0 自動）','Acoustic lining':'吸音材','Rock wool':'ロックウール','Rubber pad':'防振ゴム','Direct':'直置き','Timber sleepers':'枕木','Crushed stone':'砕石','Projected area • 0 = auto':'投影面積（0 自動）','Excitation':'加振周波数','Peak sway':'最大振れ','Period':'周期','Wind angle':'風の平衡角','Frame settlement':'躯体沈下','Z mismatch':'厚さ方向ひずみ差','Hot modulus':'高温弾性率','Stack inertia':'山の慣性モーメント','Support span':'支持スパン','Indentation':'めり込み','Static friction':'静止摩擦','Sliding friction':'動摩擦'}
@@ -127,15 +145,16 @@ async function runTrial(){
 let job=r.jobs.filter(j=>running(j,time)),now=instant(r,target,time)
 let fields=Object.keys(spec(b)),critical=r.rows[target].filter((v,i)=>v>r.limits[target][i]).length
 function open(s:string){setTrial(null);replay.current=null;P(false);rejectWith([]);N('');O(s);V('');Z(0)}
-function log(entry:any){let list=[{at:new Date().toISOString(),version:'2.12',seed:r.seed,scenario:b?'PCB':'Construction',...entry},...logs];W(list);try{localStorage.strata1=json(list)}catch{N('Memory only • export ledger before closing')}}
+function log(entry:any){let list=[{at:new Date().toISOString(),version:'2.13',seed:entry.site?.variant??r.seed,scenario:b?'PCB':'Construction',...entry},...logs];W(list);try{localStorage.strata1=json(list)}catch{N('Memory only • export ledger before closing')}}
 function enterSite(v:{x:Design,p:Plan},guide:boolean,resume:boolean){
  const key=v.x.recipe
  const current={x,p,t:time,ops:lastOps,img:mapImage,ai,review,mode,custom,cp}
- if(resume&&key===x.recipe&&v.x===x){O('');return}
+ if(resume&&key===x.recipe&&v.x===x){goMethod(x);return}
  const last=resume?sessions.current[key]:null
  sessions.current[x.recipe]=current
  U(last?.custom??v.x);C(last?.cp??v.p);M(last?.mode??2);A(last?.ai??null);R(last?.review??null)
  retain(last?.ops??null);mapSet(last?.img??'');T(last?.t??0);P(!guide&&!last);G(0);L(0);F(-1);focus({id:0});S(2);O(guide?'Guide':'')
+ if(!guide)goMethod(last?.x??v.x,!resume)
  log({event:resume?'Resume template':'Open template',template:key,x:v.x,p:v.p,seed:v.x.variant})
 }
 const [prior,remember]=state<Result|null>(null)
@@ -159,7 +178,7 @@ rejectWith(causes);N(jp?'検証で却下 • 設計は未変更':'Rejected by ve
 log({event:'Rejected',causes,proposalText:str.slice(0,50000),x,p})
 }}
 useEffect(()=>{
- if(!play){replay.current=null;return}
+ if(!play||method){replay.current=null;return}
  let last=performance.now()
  const id=setInterval(()=>{
  const now=performance.now(),seconds=(now-last)*rate/1000
@@ -175,7 +194,7 @@ useEffect(()=>{
  })
  },40)
  return()=>clearInterval(id)
-},[play,rate,r,b,x.hours])
+},[play,rate,r,b,x.hours,method])
 useEffect(()=>{const clip=replay.current;if(clip&&(t<clip.from||t>=clip.to)){replay.current=null;if(t===clip.to)P(false)}},[t])
 useEffect(()=>{if(t>=endTime){P(false);replay.current=null;if(t>endTime)T(endTime)}},[t,endTime,play])
 useEffect(()=>{let key=(e:KeyboardEvent)=>{if(e.key==='Escape'){O('');D(false)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
@@ -216,7 +235,16 @@ if(shared||ops)return <Ops initial={shared||{x,p,t:time,c:settings({...lastOps?.
  retain(v);U(v.x);C(v.p);A(null);R(null);M(2);T(v.t);P(false);G(0);F(-1);focus({id:0});showOps(false)
  log({event:'Site board · custom',x:v.x,p:v.p,c:v.c,note:v.note,actual:v.actual,points:v.cloud.length})
 }}/>
-return <><header><strong><svg viewBox="0 0 32 32" width="31"><path fill="#1d55db" d="M1 21l15-8 15 8-15 9z"/><path fill="#588afa" stroke="white" strokeWidth="1.7" d="M1 15l15-8 15 8-15 9z"/><path fill="#215ff5" stroke="white" strokeWidth="1.7" d="M1 9l15-8 15 8-15 9z"/></svg>Mole</strong>
+if(method)return <Execution initial={method} bank={methodsBank.current} toggle={()=>J(!jp)} {...{jp,tr,save,log}} exit={(site,builder)=>{
+ setMethod(null);P(false)
+ if(site.recipe!==x.recipe||site!==x){
+  sessions.current[x.recipe]={x,p,t:time,ops:lastOps,img:mapImage,ai,review,mode,custom,cp}
+  const prior=sessions.current[site.recipe]
+  U(site);C(prior?.cp??plan());M(2);A(null);R(null);T(0);G(0);L(0);focus({id:0});retain(prior?.ops??null);mapSet(prior?.img??'')
+ }
+ if(builder)open('Sites')
+}}/>
+return <><header><strong><svg viewBox="0 0 32 32" width="31"><path fill="#1d55db" d="M1 21l15-8 15 8-15 9z"/><path fill="#588afa" stroke="white" strokeWidth="1.7" d="M1 15l15-8 15 8-15 9z"/><path fill="#215ff5" stroke="white" strokeWidth="1.7" d="M1 9l15-8 15 8-15 9z"/></svg>Strata</strong>
 <select aria-label={tr('Scenario')} value={+b} onChange={e=>{let v=!!+e.target.value;if(!b)sessions.current[x.recipe]={x,p,t:time,ops:lastOps,img:mapImage,ai,review,mode,custom,cp};focus({id:0});S(1);B(v);retain(null);M(0);U(defaults(v));C(plan(v));A(null);R(null);G(0);F(-1);L(0);P(false);T(v?solve(defaults(true)).jobs[2].start:preview(solve(defaults())));P(true)}}><option value="0">{jp?'都市工事':'Urban construction'}</option><option value="1">{jp?'基板製造':'PCB manufacturing'}</option></select>
 <div className="switch">{['Baseline','AI proposal','Custom'].map((s,i)=><button key={i} className={mode===i?'chosen':''} onClick={()=>i===1&&!ai?open('AI'):M(i)}>{tr(s)}</button>)}</div>
 <div className="actions">{!b&&<button className="opsBtn" onClick={()=>{P(false);replay.current=null;showOps(true)}}>{jp?'現場ボード':'Site board'} ↗</button>}<button className="blue" onClick={()=>{focus({id:0});T(0);P(true);log({event:'Run',x,p,failures:r.failures})}}><I n="play"/>{tr('Run')}</button>
@@ -226,7 +254,7 @@ return <><header><strong><svg viewBox="0 0 32 32" width="31"><path fill="#1d55db
 {urgency}
 <button className="demo" onClick={()=>open('Walkthrough')}><I n="spark"/>{jp?'AI検証デモ　却下 → 修正 → 比較':'AI demo　Reject → Revise → Compare'}</button></div>
 <main className={domain(x,b).issues.length?'unknownPlan':''}><aside className="left"><h2><I n="sliders"/>{tr('Design inputs')}<button className="plain" title={tr('Reset inputs')} onClick={()=>edit(defaults(b),plan(b))}><I n="reset"/></button></h2>
-<section>{!b&&<><button className="sitePick" onClick={()=>open('Sites')}>{jp?'現場ビルダー':'Site builder'}　{recipe(x)?(jp?recipe(x).ja:recipe(x).name):'8'} ↗</button>
+<section>{!b&&<><button className="sitePick blue" onClick={()=>goMethod(x.recipe?x:generate(preset(1)).x)}>{jp?'工種別施工に戻る':'Construction sequence'} ↗</button><small>{jp?'従来の16工程・比較用':'16-stage reference analysis'}</small><button className="sitePick" onClick={()=>open('Sites')}>{jp?'現場ビルダー':'Site builder'}　{recipe(x)?(jp?recipe(x).ja:recipe(x).name):'8'} ↗</button>
 <div className="trustBtns"><button disabled={!!domain(x,b).issues.length} onClick={()=>open('Guide')}>▶ {jp?'90秒ガイド':'90s guide'}</button><button onClick={()=>open('Verification')}>{jp?'検証と前提':'Verifier'} ↗</button></div>
 <button className="decision"  onClick={()=>open('Verification')}>{domain(x).issues.length?(jp?'？ 不明 · 入力確認':'? Unknown · check inputs'):r.physical.hard.length||r.stopAt!==null?(jp?'× 却下':'× Rejected')+' · '+(r.physical.hard[0]||'Wind'):jp?'△ 条件付き · 既定値使用':'△ Conditional · default assumptions'}</button>
 <div className="projectLabel"><b>{recipe(x)?jp?recipe(x).ja:recipe(x).name:tr(inputs.usage[6]![x.usage])} · {['bridge','tunnel','road'].includes(recipe(x)?.form)?x.front+' m':x.floors+(jp?'階':'F')} · {fmt(r.derived['Gross floor area'][0])} m²</b><button onClick={()=>{focus({id:0});L(5);G(0);T(r.total);P(false)}} disabled={r.stopAt!==null}>{jp?'完成形':'Finished view'}</button></div><button className="rigLaunch" onClick={()=>open('Impact')}>{impactTitle} ↗ <small>Rapier · 6 DOF</small></button><details className="siteControls"><summary>{jp?'敷地・街区・重機':'Land, district & fleet'} · {fmt(r.physical.land.area)} m²</summary>
@@ -279,10 +307,10 @@ return <div key={i} className="metric"><button aria-expanded={field===i} title={
 <div className="tracks"><div className="axis"><div>{[0,1,2,3,4,5,6,7,8].map(i=><span key={i}>{Math.round(i*r.total/8)}{jp?'分':'m'}</span>)}</div><input aria-label={tr('Time')} type="range" min="0" max={r.total} step=".1" value={time} onChange={e=>{replay.current=null;T(+e.target.value)}}/></div>
 <div className="cursor" style={{left:'calc(var(--label) + (100% - var(--label)) * '+time/r.total+')'}}/>
 {p.order.map(i=>{let j=r.jobs[i];return <div className="track" key={i}><button className={running(j,time)?'task current':'task'} onClick={()=>{focus(b?{id:0}:{id:7,task:i});T(j.start);if(!b){S(i>=6?.25:.5);G(0);F(-1);L([0,4,3,0,4,2,2,3,3,3,4,1,1,1,2,5][i])}P(true)}}>{j.windStop?'⛔ ':''}{tr(j.name)}</button><div onClick={e=>T((e.clientX-e.currentTarget.getBoundingClientRect().left)/e.currentTarget.clientWidth*r.total)}><div style={{left:j.start/r.total*100+'%',width:(j.end-j.start)/r.total*100+'%',background:['#6997ef','#48b7b2','#8794dd','#f4a540','#477fed','#8a9db6'][i%6]}}/></div></div>})}</div></footer>
-<div className="bottom"><span>{jp?'簡略モデルによる相対比較。現場の安全判定・被害確定には使用不可。':'Illustrative model only · Relative comparison, not a safety assessment or damage prediction for real sites.'}</span><b>{jp?'モデル v2.12　·　シード '+r.seed+'':'Model v2.12　·　Seed '+r.seed+''}</b></div>
+<div className="bottom"><span>{jp?'簡略モデルによる相対比較。現場の安全判定・被害確定には使用不可。':'Illustrative model only · Relative comparison, not a safety assessment or damage prediction for real sites.'}</span><b>{jp?'モデル v2.13　·　シード '+r.seed+'':'Model v2.13　·　Seed '+r.seed+''}</b></div>
 {modal&&<div className="back" onMouseDown={e=>e.target===e.currentTarget&&O('')}><div className="dialog" key={modal} role="dialog" aria-modal="true"><h2><I n={modal==='Evidence'?'doc':'spark'}/>{modal==='Field'?(jp?'作業進捗・被害と対策の試算':'Work progress & impact scenarios'):modal==='Impact'?impactTitle:modal==='Across'?acrossTitle:modal==='Project'?projectName:modal==='Walkthrough'?(jp?'AI検証デモ':'AI verification demo'):modal==='Materials'?(jp?'材料の挙動':'Material response'):tr(modal)} {modal==='AI'?(jp?'設計提案':'design exchange'):critic?(jp?'検証':'review'):modal==='Compare'?'· A / B':''}{switcher}<button className="plain" aria-label={jp?'閉じる':'Close'} onClick={()=>O('')}><I n="cross"/></button></h2><section>
 {modal==='Sites'&&!b&&<Builder {...{r,p,jp,tr,save}} saved={sessions.current} load={enterSite} view={(z,n)=><View r={z} t={Math.min(z.stopAt??n,n)} jp={jp} layer={5} target={0}/>}/>}
-{modal==='Guide'&&!b&&<Tour {...{r,p,jp,tr}} record={log} view={(z,n,i,l)=><View r={z} t={n} jp={false} layer={l} target={i}/>} exit={(n,str)=>{if(str){apply(str,true)}T(n);O('');P(false);L(5);focus({id:0})}}/>}
+{modal==='Guide'&&!b&&<Tour {...{r,p,jp,tr}} record={log} view={(z,n,i,l,guide)=><View guide={guide} r={z} t={n} jp={false} layer={l} target={i}/>} exit={(n,str)=>{if(str){apply(str,true)}T(n);O('');P(false);L(5);focus({id:0})}}/>}
 {modal==='Verification'&&!b&&<Verify {...{r,p,jp,tr,input}} calibrate={()=>{open('Evidence');Z(5)}} go={i=>{O('');T(i===4?preview(r):r.jobs[6].start+r.jobs[6].dur*.5);L(i===4?4:3);G(3);focus({id:0});P(false)}}/>}
 {modal==='Field'&&<Field {...{r,p,tr,jp,t:time,start:fieldStart}} go={(n,i,l,follow,metric,task)=>{O('');P(follow);S(follow?.5:1);T(n);G(i);F(metric);L(l);focus({id:follow?7:0,task})}} apply={(z,i,l,n,metric,data)=>{
  remember(r);A(null);R(null);C(p);U(z.x);M(2);O('');G(i);F(metric);L(l);T(n);P(false);focus({id:0})
@@ -315,9 +343,9 @@ return <div key={i} className="metric"><button aria-expanded={field===i} title={
 {modal==='Evidence'&&<><div className="row">{['Differences','Sensitivity','Materials','Ledger','Model',...(b?[]:[jp?'実測照合':'Field check'])].map((s,i)=><button className={tab===i?'active':''} key={i} onClick={()=>Z(i)}>{tr(s)}</button>)}</div>
 {tab===0&&<><p>{jp?'全対象の最大値は閾値との比で比較します。騒音は音圧比 10^((L−上限)/20) に変換します。':'Worst channel uses value / limit. Noise is converted to an amplitude ratio 10^((L−limit)/20).'}</p><p>{r.failures.map(label).join(' · ')||tr('Within assumed limits')}</p>{diff()}</>}
 {tab===1&&<><p>{jp?'応答係数を0.8倍・1倍・1.2倍に変えた結果です。統計的な信頼区間ではありません。対象 · ':'Response stress test · 0.8 / 1 / 1.2, not statistical confidence bounds. Selected target · '}{b?'PCB':tr(targets[target])}</p>{r.labels.map((k,i)=>i in r.rows[target]&&<p key={i}><b>{tr(k)}</b>　{[low,r,high].map(z=>fmt(z.rows[target][i])).join(' / ')} {tr(r.u[i])}{jp?' · 閾値 ':' · limit '}{fmt(r.limits[target][i])}<br/>{driver(a,i)} → {driver(r,i)}<br/>{tr(r.paths[i])} → {tr(r.tips[i])} {low.rows[target][i]<=r.limits[target][i]&&high.rows[target][i]>r.limits[target][i]?' · '+tr('Sensitive to assumptions'):''}</p>)}</>}
-{tab===2&&<details><summary>{jp?'衝突試験 23区分 · 推定':'Impact · 23 families · estimates'}</summary><p>{jp?'Mole v2.12 仮定・低確度。温度20°Cの試験片。±20%は感度試験幅。':'Mole v2.12 · low confidence · 20°C specimen · ±20% illustrative variation.'}</p>{materials.map(m=><p key={m.en}>{m.group} · {jp?m.ja:m.en} · {m.rho} kg/m³ · E {m.E} MPa · μ {m.mu} · e {m.bounce} · ζ {m.damping} · {m.strength} MPa · {m.energy} J/kg · {m.alpha} ppm/K</p>)}</details>}
-{tab===2&&names.map((k,i)=><details key={k}><summary>{tr(k)} · {jp?'推定値':'Estimated'}</summary><p>{jp?'Mole v2 説明用プリセット · ':'Mole v2 illustrative preset · '}{tr(property(i,0).condition)}{jp?' · 確度は低、範囲 ±20%':' · low confidence, ±20%'}</p>{props.map((s,j)=>{let v=property(i,j);return <div className="pair" key={s}>{tr(s)}<b>{fmt(v.value)} {v.unit} ({v.range.map(fmt).join(' – ')})</b></div>})}</details>)}
-{tab===3&&<><button onClick={()=>save(logs,'evidence')}>{tr('Export ledger')}</button><p>{jp?'v2.12 · 初期仮定は乾燥材料、均一な支持、説明用の閾値、乱数種42です。判断はこのブラウザに保存されます。':'v2.12 · Initial assumptions: dry materials, uniform supports, illustrative thresholds, fixed seed 42. Decisions stored locally.'}</p>{logs.map((l,i)=><details key={i}><summary>{tr(l.event)} · {tr(l.scenario)} · {tr(l.a?.origin||l.critic?.origin||'user')} · {l.at}</summary><pre>{json(l)}</pre></details>)}</>}
+{tab===2&&<details><summary>{jp?'衝突試験 23区分 · 推定':'Impact · 23 families · estimates'}</summary><p>{jp?'Strata v2.13 仮定・低確度。温度20°Cの試験片。±20%は感度試験幅。':'Strata v2.13 · low confidence · 20°C specimen · ±20% illustrative variation.'}</p>{materials.map(m=><p key={m.en}>{m.group} · {jp?m.ja:m.en} · {m.rho} kg/m³ · E {m.E} MPa · μ {m.mu} · e {m.bounce} · ζ {m.damping} · {m.strength} MPa · {m.energy} J/kg · {m.alpha} ppm/K</p>)}</details>}
+{tab===2&&names.map((k,i)=><details key={k}><summary>{tr(k)} · {jp?'推定値':'Estimated'}</summary><p>{jp?'Strata v2 説明用プリセット · ':'Strata v2 illustrative preset · '}{tr(property(i,0).condition)}{jp?' · 確度は低、範囲 ±20%':' · low confidence, ±20%'}</p>{props.map((s,j)=>{let v=property(i,j);return <div className="pair" key={s}>{tr(s)}<b>{fmt(v.value)} {v.unit} ({v.range.map(fmt).join(' – ')})</b></div>})}</details>)}
+{tab===3&&<><button onClick={()=>save(logs,'evidence')}>{tr('Export ledger')}</button><p>{jp?'v2.13 · 初期仮定は乾燥材料、均一な支持、説明用の閾値、乱数種42です。判断はこのブラウザに保存されます。':'v2.13 · Initial assumptions: dry materials, uniform supports, illustrative thresholds, fixed seed 42. Decisions stored locally.'}</p>{logs.map((l,i)=><details key={i}><summary>{tr(l.event)} · {tr(l.scenario)} · {tr(l.a?.origin||l.critic?.origin||'user')} · {l.at}</summary><pre>{json(l)}</pre></details>)}</>}
 {tab===5&&!b&&<FieldCheck {...{r,jp,save}} record={log}/>}
 {tab===4&&<><p>{jp?'SI単位系 · 体積 V = LWH、質量 m = ρV、重量 F = mg、接地圧 p = F/A。単純支持梁の応力 σ = 0.75FL/bh²、たわみ δ = 5FL³/(32Ebh³)。滑りの限界 μF。落下速度 √(2gh)、エネルギー mgh。風荷重 0.613 Cd A v²。沈下 p√A/E。騒音 101 + 10 log₁₀(強度) − 20 log₁₀(r)。熱ひずみ差 Δα ΔT。':'SI · V = LWH, m = ρV, F = mg, p = F/A. Simply supported beam · σ = 0.75FL/bh², δ = 5FL³/(32Ebh³). Slide threshold μF. Drop v = √(2gh), energy mgh. Wind = 0.613 Cd A v². Settlement = p√A/E. Sound = 101 + 10 log₁₀(power) − 20 log₁₀(r). Thermal strain Δα ΔT.'}</p><p>{jp?'実測で校正していない簡略モデルです。破壊、地盤の非線形連成、法規上の閾値、疲労寿命の検証、実生産の歩留まりデータは含みません。式と仮定の詳細はREADMEを参照してください。':'Uncalibrated proxies. No fracture, nonlinear ground coupling, regulatory thresholds, fatigue life validation or production yield data. See README for equations, assumptions and omissions.'}</p>{values(Object.keys(r.derived))}</>}
 </>}

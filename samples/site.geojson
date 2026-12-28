@@ -1,1 +1,125 @@
-{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"role": "lot", "height": 13}, "geometry": {"type": "Polygon", "coordinates": [[[139.999868852459, 36.000116780453], [140.000163934426, 36.000080848006], [140.000142076503, 35.999874236436], [139.999836065574, 35.999901185771], [139.999868852459, 36.000116780453]]]}}, {"type": "Feature", "properties": {"role": "road", "height": 13}, "geometry": {"type": "LineString", "coordinates": [[139.999759562842, 35.99964067553], [139.999803278689, 35.999910168883], [139.99981420765, 35.999955084441]]}}, {"type": "Feature", "properties": {"role": "pipe", "height": 13}, "geometry": {"type": "LineString", "coordinates": [[139.999770491803, 35.999910168883], [139.999978142077, 35.999955084441], [140.000262295082, 35.999946101329]]}}, {"type": "Feature", "properties": {"role": "building", "height": 13}, "geometry": {"type": "Polygon", "coordinates": [[[140.000131147541, 36.000179662235], [140.000262295082, 36.000161696011], [140.000262295082, 36.000089831117], [140.000153005464, 36.000116780453], [140.000131147541, 36.000179662235]]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "lot",
+        "height": 13,
+        "note": "Fictional coordinates for demonstration; not a real site."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.0,
+              35.0
+            ],
+            [
+              139.000295082,
+              34.999964068
+            ],
+            [
+              139.000273224,
+              34.999757456
+            ],
+            [
+              138.999967213,
+              34.999784405
+            ],
+            [
+              139.0,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "road",
+        "height": 13,
+        "note": "Fictional coordinates for demonstration; not a real site."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            138.99989071,
+            34.999523895
+          ],
+          [
+            138.999934426,
+            34.999793388
+          ],
+          [
+            138.999945355,
+            34.999838304
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "pipe",
+        "height": 13,
+        "note": "Fictional coordinates for demonstration; not a real site."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            138.999901639,
+            34.999793388
+          ],
+          [
+            139.00010929,
+            34.999838304
+          ],
+          [
+            139.000393443,
+            34.999829321
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "building",
+        "height": 13,
+        "note": "Fictional coordinates for demonstration; not a real site."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.000262295,
+              35.000062882
+            ],
+            [
+              139.000393443,
+              35.000044916
+            ],
+            [
+              139.000393443,
+              34.999973051
+            ],
+            [
+              139.000284153,
+              35.0
+            ],
+            [
+              139.000262295,
+              35.000062882
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

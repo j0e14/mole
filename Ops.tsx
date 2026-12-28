@@ -245,7 +245,7 @@ export function Ops({initial,jp,tr,language,apply,close}:Props){
     const a=(ext==='dxf'?dxf:ifc)(src(),c,x);v.x=a.x;info=a.info
    }else if(['xyz','las','ply'].includes(ext)){
     const a=survey(bytes,ext,c);v.cloud=a.cloud;info=a.info
-   }else throw Error('XLSX / CSV / DXF / IFC / XYZ / LAS / PLY / Mole JSON')
+   }else throw Error('XLSX / CSV / DXF / IFC / XYZ / LAS / PLY / Strata JSON')
    const z=solve(v.x,v.p)
    load(v);say(f.name+' · '+info+' · '+dayTime(r.total)+' → '+dayTime(z.total)+' · '+l('要確認','flags')+' '+flags.length+' → '+analyze(z,v.c,v.cloud).flags.length)
   }catch(e){report(e)}
@@ -270,7 +270,7 @@ export function Ops({initial,jp,tr,language,apply,close}:Props){
  const queue=<p>{l('搬入','Inbound')} {traffic.n} · {l('ピーク待機','Peak queue')} {traffic.queue} / {unit(traffic.length)} m · {l('総待ち','Total wait')} {unit(traffic.wait)} min<br/>{l('最終処理まで / 搬入枠','Last service / delivery window')} <b className={traffic.end>r.jobs[0].dur?'over':''}>{unit(traffic.end)} / {r.jobs[0].dur} min</b></p>
  const keymap=<div className="opLegend"><span>▰ {l('歩行','Walk')}</span><span>┄ {l('搬入','Haul')}</span><span>▧ {l('立入制限候補','Exclusion')}</span><span>┄ {l('電線','Wire')}</span><span>▥ {l('足場','Scaffold')}</span></div>
  return <div ref={root} className={'ops'+(read?' guest':'')} role="dialog" aria-label={l('現場ボード','Site board')}>
- <div className="opHead"><strong>Mole <i>/</i> {read?l('作業連絡・閲覧専用','Brief · read only'):l('現場ボード','Site board')}</strong>
+ <div className="opHead"><strong>Strata <i>/</i> {read?l('作業連絡・閲覧専用','Brief · read only'):l('現場ボード','Site board')}</strong>
  {!read&&<><button disabled={!past.length} onClick={()=>{const v=past.at(-1)!;update(v);undo(past.slice(0,-1))}}>↶ {l('戻す','Undo')}</button><button className="commit" disabled={!!invalid.length} onClick={()=>apply!(notePack())}>{l('カスタム案に反映','Apply to custom')}</button></>}
  <button onClick={language}>{jp?'EN':'日本語'}</button>{close&&<button aria-label={l('破棄して閉じる','Discard and close')} onClick={close}>×</button>}</div>
  {!read&&<div className="opNav">{(jp?['干渉・KY','配置・搬入','遅延と費用','工程・取込','近隣・共有']:['Conflicts','Layout','What-if','Schedule & files','Share']).map((v,i)=><button key={i} aria-pressed={tab===i} onClick={()=>goto(i)}>{v}</button>)}</div>}
@@ -367,7 +367,7 @@ export function Ops({initial,jp,tr,language,apply,close}:Props){
  </>}
  {tab===3&&<>
  <h3>{l('工程と配置を更新','Update inputs')}</h3>
- <div className="opBtns"><button onClick={()=>download('Mole-schedule.xlsx',workbook(p))}>Excel ↓</button><button onClick={()=>download('Mole-site.json',JSON.stringify(notePack()))}>JSON ↓</button>
+ <div className="opBtns"><button onClick={()=>download('Strata-schedule.xlsx',workbook(p))}>Excel ↓</button><button onClick={()=>download('Strata-site.json',JSON.stringify(notePack()))}>JSON ↓</button>
  <button onClick={()=>{try{localStorage.setItem(storeKey,JSON.stringify(notePack()));say(l('この端末に保存','Saved locally'))}catch(e){report(e)}}}>{l('端末保存','Save local')}</button>
  <button onClick={()=>{try{const s=localStorage.getItem(storeKey);if(!s)throw Error(l('保存なし','Empty'));load(restore(JSON.parse(s)));say(l('保存案を読込','Saved draft loaded'))}catch(e){report(e)}}}>{l('復元','Restore')}</button></div>
  <label className="opUpload">{l('ファイルを読み込む','Select file')} · XLSX / CSV / DXF / IFC / XYZ / LAS / PLY / JSON<input type="file" onChange={e=>{file(e.target.files?.[0]);e.target.value=''}}/></label>
@@ -401,7 +401,7 @@ export function Ops({initial,jp,tr,language,apply,close}:Props){
  const code=encode(notePack()),src=document.querySelector('script[defer]')?.textContent
  if(!src){say(l('単一HTML版を使用してください','Use standalone HTML'));return}
  const css=Array.from(document.querySelectorAll('style')).map(v=>v.outerHTML).join('')
- download('Mole-brief.html','<!doctype html><html data-brief="'+code+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+css+'</head><body><div id="root"></div><script defer>'+src+'<'+ '/script></body></html>')
+ download('Strata-brief.html','<!doctype html><html data-brief="'+code+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+css+'</head><body><div id="root"></div><script defer>'+src+'<'+ '/script></body></html>')
  }}>{l('閲覧HTML ↓','Offline brief ↓')}</button>
  <button onClick={async()=>{const s=location.href.split('#')[0]+'#brief='+encode(notePack())
  if(s.length>8000||location.protocol==='file:'){say(l('閲覧HTMLをご使用ください','Use offline brief'));return}

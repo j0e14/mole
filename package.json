@@ -1,9 +1,9 @@
 {
-  "name": "mole-lab",
-  "description": "Mole — AI proposes. Physics and process push back. A deterministic verifier for AI design proposals.",
+  "name": "strata-lab",
+  "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test.mjs phase1.test.mjs patch26.test.mjs patch27.test.mjs field.test.mjs ops.test.mjs yard.test.mjs assurance.test.mjs catalog.test.mjs",
+    "test": "node --test test.mjs phase1.test.mjs patch26.test.mjs patch27.test.mjs field.test.mjs ops.test.mjs yard.test.mjs assurance.test.mjs catalog.test.mjs method.test.mjs",
     "build": "node node_modules/vite/bin/vite.js build --base=./",
     "dev": "node node_modules/vite/bin/vite.js",
     "check": "node typecheck.cjs",
@@ -13,8 +13,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.1",
-    "fflate": "0.8.4",
-    "three": "0.180.0",
+    "fflate": "0.8.4", "three": "0.180.0",
     "@dimforge/rapier3d-compat": "0.19.3"
   },
   "devDependencies": {
@@ -22,7 +21,5 @@
     "@types/react-dom": "19.3.0",
     "typescript": "^5.9.0",
     "@types/three": "0.180.0"
-  },
-  "license": "UNLICENSED",
-  "private": true
+  }
 }

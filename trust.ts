@@ -15,6 +15,10 @@ export function same(expr:string,out:string){
  return true
 }
 const data=[
+ ['Shift handoff','s + s','s','Elapsed minus staffed minutes across an unfinished operation pair. Positive time flags a handoff. Excludes holidays.'],
+ ['Release record','one','one','Each method stage needs a release. An absent record stops later work as unknown. A failed check rejects the plan. Demo records remain assumptions.'],
+ ['Completed fraction','s s^-1','one','Mean installed fraction by placement task, reversed for demolition. Equal sections, no local strength inference.'],
+
  ['River review','one','one','Check containment evidence near rivers. No discharge calculation.'],
  ['Groundwater review','one','one','Hydraulic response unavailable. Refer underground works for review.'],
  ['load chart','kg kg^-1','one','m/C(r). Linear interpolation, full extension, 0–30 m. Longer reach reduces capacity.'],
@@ -59,7 +63,7 @@ const data=[
  ['Thermal','Pa K^-1 K','Pa','Integrate mismatch in two segments around Tg.'],
  ['Solder','K','K','Compare peak with assumed 217°C melt gate.']
 ]
-export const cards=data.map(([id,left,right,description])=>({id,left,right,description,source:id==='WBGT'?'MHLW Table 1-1 · 2026-12-24':'Mole · illustrative estimate',scope:'Synthetic scenarios within declared input ranges',ok:same(left,right)}))
+export const cards=data.map(([id,left,right,description])=>({id,left,right,description,source:id==='WBGT'?'MHLW Table 1-1 · 2026-12-24':'Strata · illustrative estimate',scope:'Synthetic scenarios within declared input ranges',ok:same(left,right)}))
 import {domain} from './domain.ts'
 export {domain} from './domain.ts'
 export function checked(d:Design,p:Plan,b=false){

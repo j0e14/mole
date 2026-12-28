@@ -1,3 +1,4 @@
+import {SunPass,vertex,fragment} from './light.ts'
 import * as T from 'three'
 // Shared vertices, opaque then back-to-front transparent indices. The orthographic camera is
 // shared with the Canvas annotations so target points stay registered.
@@ -37,8 +38,9 @@ export class CityGPU{
  camera=new T.OrthographicCamera(-1,1,1,-1,.1,2400)
  scene=new T.Scene()
  geometry=new T.BufferGeometry()
- material=new T.ShaderMaterial({vertexShader:'attribute vec4 tint; varying vec4 tone;void main(){tone=tint;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec4 tone;void main(){gl_FragColor=tone;}',side:T.DoubleSide,transparent:false,depthWrite:true,forceSinglePass:true,depthFunc:T.LessEqualDepth})
- glass=Object.assign(this.material.clone(),{transparent:true,depthWrite:false,forceSinglePass:true})
+ sun=new SunPass()
+ material=new T.ShaderMaterial({uniforms:this.sun.uniforms,vertexShader:vertex,fragmentShader:fragment,side:T.DoubleSide,transparent:false,depthWrite:true,forceSinglePass:true,depthFunc:T.LessEqualDepth})
+ glass=Object.assign(this.material.clone(),{uniforms:this.sun.uniforms,transparent:true,depthWrite:false,forceSinglePass:true})
  mesh=new T.Mesh(this.geometry,[this.material,this.glass])
  count=0
  pos=new Float32Array(180000*3)
@@ -107,7 +109,8 @@ export class CityGPU{
  this.geometry.clearGroups()
  if(opaque)this.geometry.addGroup(0,opaque,0)
  if(total>opaque)this.geometry.addGroup(opaque,total-opaque,1)
+ this.sun.draw(this.renderer,this.scene,this.geometry,opaque)
  this.geometry.setDrawRange(0,total);this.renderer.render(this.scene,camera)
  }
- dispose(){this.geometry.dispose();this.material.dispose();this.glass.dispose();this.renderer.dispose()}
+ dispose(){this.sun.dispose();this.geometry.dispose();this.material.dispose();this.glass.dispose();this.renderer.dispose()}
 }

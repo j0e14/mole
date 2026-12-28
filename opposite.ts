@@ -56,13 +56,14 @@ export function opposite(x:Design,q:any,selected:number[][],peak:number,dose:num
  const st=groundAt(q,a,b,1,1,0),end=groundAt(q,a,b,0,.6,1)
  const isMain=id===0||id===1
  const values=isMain?rows[id]:[55*q.amp*gain(x.frequency,Math.max(1,36/h),.05)/d**1.12,101+10*Math.log10(peak*screen.sound*q.factor*Math.exp(w/40))-20*Math.log10(d),dose*screen.dust*q.factor*Math.exp(w/12-.07*x.rain)/(1+d/6)**2,Math.max(st[0],end[0]),Math.max(st[1],end[1]),q.reach*q.factor,Math.max(st[2],end[2])]
- const check=id>=100?q.buildings[id-100]:isMain?null:q.legs.map((leg:number[][],i:number)=>({
+ const check=q.hoist===false?null:id>=100?q.buildings[id-100]:isMain?null:q.legs.map((leg:number[][],i:number)=>({
   gap:receptorDistance(leg,a,b),reach:q.craneStats[i].reach*q.factor
  })).sort((a:any,b:any)=>(a.gap-a.reach)-(b.gap-b.reach))[0]
  if(check)values[5]=check.reach
- const cap=isMain?limits[id]:[5,75-5*x.night,16,8,3,check.gap,80]
+ const cap=isMain?limits[id]:[5,75-5*x.night,16,8,3,check?.gap??0,80]
+ if(q.hoist===false){delete values[5];delete cap[5]}
  const ratios=values.map((v,j)=>j===1?10**((v-cap[j])/20):j===5?reachRatio(v,cap[j]):v/cap[j])
- return [{a,b,h,cross,id:key(idx),main:isMain? id:-1,d,values,cap,ratios,score:Math.max(...ratios)}]
+ return [{a,b,h,cross,id:key(idx),main:isMain? id:-1,d,values,cap,ratios,score:Math.max(...ratios.filter(Number.isFinite))}]
  }).sort((u,v)=>v.score-u.score)
 }
 const key=(i:number)=>'B'+String(i+1).padStart(2,'0')

@@ -25,5 +25,5 @@ export function checkField(r:Result,csv:string){
  const mean=(fn:(x:number)=>number)=>rows.reduce((v,k)=>v+fn(k.error),0)/n
  return [{key,unit:rows[0].unit,split,n,bias:mean(x=>x),MAE:mean(Math.abs),RMSE:Math.sqrt(mean(x=>x*x)),outside:rows.filter(s=>Math.abs(s.error)>s.uncertainty).length}]
  }))
- return {version:'2.12',safetyValidated:false,raw,stats}
+ return {version:'2.13',safetyValidated:false,raw,stats}
 }

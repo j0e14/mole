@@ -71,7 +71,7 @@ test('wall respects line of sight, gate and source side',()=>{
  assert.equal(screening(x,edges,20,0,13).sound,1)
 })
 test('registered parcel survives the AI review',()=>{
- let x=put({...defaults(),lat:36,lon:140,floors:6},'lot',[[-12,-12],[12,-11],[12,11],[-13,12]])
+ let x=put({...defaults(),lat:34.68,lon:135.18,floors:6},'lot',[[-12,-12],[12,-11],[12,11],[-13,12]])
  let p=plan();p.duration[9]+=1
  let z=solve(x,p),a=rerun(JSON.stringify(sample(z)),z,p)
  assert.deepEqual(points(a.x,'lot'),points(x,'lot'));assert.equal(a.x.floors,6);assert.equal(a.x.lat,x.lat);assert.deepEqual(a.p,p)

@@ -8,7 +8,7 @@ for(const width of [1440,390]){
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(9000)
- await p.goto(pathToFileURL('Mole.html').href)
+ await p.goto(pathToFileURL('Strata.html').href)
  const click=async s=>p.getByRole('button',{name:s,exact:true}).first().click()
  await click('Verifier ↗')
  await click('Conditions')
